@@ -180,18 +180,18 @@ DROP DATABASE University;
 |---|---|---|---|---|
 | Numeric | TINYINT | 1 Byte (-128 to 127) | Small numbers store karne ke liye | `1` |
 | Numeric | SMALLINT | 2 Bytes (-32,768 to 32,767) | Medium-sized numbers store karne ke liye | `32000` |
-| Numeric | INT | 4 Bytes | Normal whole numbers store karne ke liye | `101` |
+| Numeric | INT | 4 Bytes (-2,147,483,648 to 2,147,483,647) | Normal whole numbers store karne ke liye | `101` |
 | Numeric | BIGINT | 8 Bytes | Very large whole numbers store karne ke liye | `1234567890` |
 | Numeric | DECIMAL(P,S) | Up to 65 digits | Exact decimal values / money store karne ke liye | `12345.90` |
 | Numeric | FLOAT | 4 Bytes | Approximate decimal values store karne ke liye | `123.45` |
 | Numeric | DOUBLE | 8 Bytes | Higher precision approximate decimal values store karne ke liye | `12345.6789` |
 | String / Text | CHAR(n) | Fixed length (0–255) | Fixed-length text store karne ke liye | `'Ali'` |
-| String / Text | VARCHAR(n) | Variable length | Names, emails aur short text store karne ke liye | `'Ahmed'` |
+| String / Text | VARCHAR(n) | Variable length (0 to 65,535) | Names, emails aur short text store karne ke liye | `'Ahmed'` |
 | String / Text | TEXT | Up to 65,535 bytes | Long text, notes aur descriptions store karne ke liye | `'My Notes'` |
-| Date & Time | DATE | 3 Bytes | Sirf date store karne ke liye | `'2026-12-13'` |
-| Date & Time | TIME | 3 Bytes | Sirf time store karne ke liye | `'14:30:00'` |
-| Date & Time | DATETIME | 5 Bytes | Date aur time dono store karne ke liye | `'2026-12-13 14:30:00'` |
-| Date & Time | TIMESTAMP | 4 Bytes | Date aur time store karne ke liye, often automatic timestamps | `'2026-12-13 14:30:00'` |
+| Date & Time | DATE | Format: YYYY-MM-DD (3 Bytes)| Sirf date store karne ke liye | `'2026-12-13'` |
+| Date & Time | TIME | Format: HH:MM:SS (3 Bytes) | Sirf time store karne ke liye | `'14:30:00'` |
+| Date & Time | DATETIME | Format: YYYY-MM-DD HH:MM:SS (5 Bytes)  | Date aur time dono store karne ke liye | `'2026-12-13 14:30:00'` |
+| Date & Time | TIMESTAMP | 4 Bytes (1970 to 2038) | Date aur time store karne ke liye, often automatic timestamps | `'2026-12-13 14:30:00'` |
 | Boolean | BOOLEAN | Stored as TINYINT (1) | True / False values store karne ke liye | `0 (FALSE), 1 (TRUE)` |
 
 
