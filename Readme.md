@@ -172,3 +172,24 @@ DROP DATABASE University;
 - `USE` → Selects a database.
 - `DROP DATABASE` → Deletes a database.
 
+
+## MySQL Data Types
+
+| Category | Data Type | Size / Range | Example |
+|---|---|---|---|
+| Numeric | TINYINT | 1 Byte (-128 to 127) | `1` |
+| Numeric | SMALLINT | 2 Bytes (-32,768 to 32,767) | `32000` |
+| Numeric | INT | 4 Bytes (-2,147,483,648 to 2,147,483,647) | `101` |
+| Numeric | BIGINT | 8 Bytes (Very large integers) | `1234567890` |
+| Numeric | DECIMAL(P,S) | Exact numeric (P = total digits, S = decimal digits) | `12345678.90` |
+| Numeric | FLOAT | 4 Bytes (Approximate decimal) | `123.45` |
+| Numeric | DOUBLE | 8 Bytes (Higher precision decimal) | `12345.6789` |
+| String / Text | CHAR(n) | Fixed length (0–255 characters) | `'Ali'` |
+| String / Text | VARCHAR(n) | Variable length (up to 65,535 bytes, row limit applies) | `'Ahmed'` |
+| String / Text | TEXT | Up to 65,535 bytes | `'My Notes'` |
+| Date & Time | DATE | Format: YYYY-MM-DD (3 Bytes) | `'2026-12-13'` |
+| Date & Time | TIME | Format: HH:MM:SS (3 Bytes) | `'14:30:00'` |
+| Date & Time | DATETIME | Format: YYYY-MM-DD HH:MM:SS (5 Bytes) | `'2026-12-13 14:30:00'` |
+| Date & Time | TIMESTAMP | 4 Bytes (1970 to 2038) | `'2026-12-13 14:30:00'` |
+| Boolean | BOOLEAN | Stored as TINYINT (1) | `0 (FALSE), 1 (TRUE)` |
+
