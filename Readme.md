@@ -58,21 +58,17 @@ Ahmed ka record database se delete kar sakte hain.
 | 2 | Sara | 19 | BSIT |
 
 ### Important Note
-
 CRUD stands for:
-
 - **C – Create:** Add new data.
 - **R – Read:** Find or view data.
 - **U – Update:** Change existing data.
 - **D – Delete:** Remove data.
 
 ## Types of Databases
-
 There are two main types of databases:
 
-1. **SQL (Relational Database)**
-2. **NoSQL (Non-Relational Database)**
-
+1. **SQL (Relational Database):** Stores data in tables (rows and columns) with relationships between tables.
+2. **NoSQL (Non-Relational Database):** Stores data in flexible formats such as documents and key-value pairs.
 
 ## SQL vs NoSQL Database
 
