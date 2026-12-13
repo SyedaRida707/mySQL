@@ -65,3 +65,49 @@ CRUD stands for:
 - **R – Read:** Find or view data.
 - **U – Update:** Change existing data.
 - **D – Delete:** Remove data.
+
+
+## SQL vs NoSQL Database
+
+### 1. What is SQL?
+
+**Definition:** SQL (Structured Query Language) databases store data in tables (rows and columns) with a fixed structure.
+
+**Easy Explanation (Roman Urdu):**
+
+SQL database mein data tables ki form mein store hota hai, bilkul Excel sheet ki tarah. Har table mein rows aur columns hote hain.
+
+**Example: MySQL**
+
+| ID | Name | Age | Course |
+|---|---|---|---|
+| 1 | Ali | 20 | BSCS |
+| 2 | Sara | 19 | BSIT |
+| 3 | Ahmed | 21 | BBA |
+
+**Popular SQL Databases:**
+
+- MySQL
+- PostgreSQL
+- SQLite
+- Microsoft SQL Server
+- Oracle Database
+
+### 2. What is NoSQL?
+
+**Definition:** NoSQL databases store data in flexible formats instead of traditional relational tables.
+
+**Easy Explanation (Roman Urdu):**
+
+NoSQL database mein data sirf tables ki form mein store nahi hota. Ismein data documents, key-value pairs aur other formats mein bhi store ho sakta hai.
+
+**Example: MongoDB**
+
+```json
+{
+  "id": 1,
+  "name": "Ali",
+  "age": 20,
+  "course": "BSCS"
+}
+```
