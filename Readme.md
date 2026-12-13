@@ -66,6 +66,13 @@ CRUD stands for:
 - **U – Update:** Change existing data.
 - **D – Delete:** Remove data.
 
+## Types of Databases
+
+There are two main types of databases:
+
+1. **SQL (Relational Database)**
+2. **NoSQL (Non-Relational Database)**
+
 
 ## SQL vs NoSQL Database
 
@@ -111,3 +118,10 @@ NoSQL database mein data sirf tables ki form mein store nahi hota. Ismein data d
   "course": "BSCS"
 }
 ```
+
+## Important Notes
+
+- **Relational Database:** SQL
+- **Non-Relational Database:** NoSQL
+- **MySQL:** Relational Database.
+- **MongoDB:** Non-Relational Database.
