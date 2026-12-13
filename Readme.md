@@ -121,3 +121,54 @@ NoSQL database mein data sirf tables ki form mein store nahi hota. Ismein data d
 - **Non-Relational Database:** NoSQL
 - **MySQL:** Relational Database.
 - **MongoDB:** Non-Relational Database.
+
+
+## Create Database in MySQL Using SQL Queries
+
+### 1. CREATE DATABASE
+
+**Definition:** CREATE DATABASE command is used to create a new database in MySQL.
+
+**Syntax:**
+
+```sql
+CREATE DATABASE database_name;
+```
+
+**Example:**
+
+```sql
+CREATE DATABASE University;
+```
+
+### 2. SHOW DATABASES
+
+**Definition:** SHOW DATABASES command is used to display all available databases.
+
+```sql
+SHOW DATABASES;
+```
+
+### 3. USE DATABASE
+
+**Definition:** USE command is used to select a database for working.
+
+```sql
+USE University;
+```
+
+### 4. DROP DATABASE
+
+**Definition:** DROP DATABASE command is used to delete a database permanently.
+
+```sql
+DROP DATABASE University;
+```
+
+**Important Notes:**
+
+- `CREATE DATABASE` → Creates a new database.
+- `SHOW DATABASES` → Displays all databases.
+- `USE` → Selects a database.
+- `DROP DATABASE` → Deletes a database.
+
