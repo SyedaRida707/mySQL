@@ -205,7 +205,7 @@ DROP DATABASE University;
 | UNIQUE | Ensures all values are unique. | `email VARCHAR(100) UNIQUE` |
 | DEFAULT | Automatically assigns a default value if no value is provided. | `status VARCHAR(10) DEFAULT 'active'` |
 | CHECK | Validates a condition before inserting or updating data. | `age INT CHECK (age >= 18)` |
-| PRIMARY KEY | Uniquely identifies each record in a table. | `user_id INT PRIMARY KEY` |
+| PRIMARY KEY | Uniquely identifies each record (row) in a table. | `user_id INT PRIMARY KEY` |
 | AUTO_INCREMENT | Automatically increases numeric values for new records. | `user_id INT AUTO_INCREMENT` |
 | FOREIGN KEY | Creates a relationship between two tables. | `FOREIGN KEY (role_id) REFERENCES Roles(role_id)` |
 
