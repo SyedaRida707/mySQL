@@ -219,3 +219,50 @@ DROP DATABASE University;
 - **AUTO_INCREMENT:** Automatically generates the next numeric value.
 - **FOREIGN KEY:** Connects two tables using a related column.
 
+## Create Table in MySQL
+
+**Definition:** CREATE TABLE command is used to create a new table inside a database.
+
+**Example:**
+
+```sql
+USE University;
+
+CREATE TABLE Students (
+    student_id INT PRIMARY KEY,
+    name VARCHAR(50),
+    age INT,
+    course VARCHAR(50)
+);
+```
+
+### 2. SHOW TABLES
+
+**Definition:** Displays all tables available in the selected database.
+
+```sql
+SHOW TABLES;
+```
+
+### 3. DESCRIBE TABLE
+
+**Definition:** Displays the structure of a table, including columns, data types and constraints.
+
+```sql
+DESCRIBE Students;
+```
+
+### 4. DROP TABLE
+
+**Definition:** Deletes a table permanently from the database.
+
+```sql
+DROP TABLE Students;
+```
+
+### Important Notes
+
+- `CREATE TABLE` → Creates a new table.
+- `SHOW TABLES` → Displays all tables.
+- `DESCRIBE` → Shows table structure.
+- `DROP TABLE` → Deletes a table.
