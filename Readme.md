@@ -281,6 +281,13 @@ DROP TABLE Students;
 ALTER TABLE Students
 ADD email VARCHAR(100);
 ```
+- also Multiple columns can be added or dropped in a single ALTER TABLE query.
+
+```sql
+ALTER TABLE Students
+ADD COLUMN email VARCHAR(100),
+DROP COLUMN age,
+```
 
 ### 2. MODIFY COLUMN
 
