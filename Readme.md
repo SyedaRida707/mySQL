@@ -307,6 +307,13 @@ ALTER TABLE Students
 CHANGE name student_name VARCHAR(100);
 ```
 
+```sql
+ALTER TABLE Students
+CHANGE COLUMN name student_name VARCHAR(100);
+```
+
+Both commands work the same way in MySQL. The `COLUMN` keyword is optional with `CHANGE`.
+
 ### 4. RENAME COLUMN
 
 **Purpose:** Changes only the column name.
