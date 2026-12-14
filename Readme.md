@@ -267,3 +267,71 @@ DROP TABLE Students;
 - `SHOW TABLES` → Displays all tables.
 - `DESCRIBE` → Shows table structure.
 - `DROP TABLE` → Deletes a table.
+
+
+## Altering Tables in MySQL
+
+**Definition:** ALTER TABLE command is used to modify the structure of an existing table.
+
+### 1. ADD COLUMN
+
+**Purpose:** Adds a new column to an existing table.
+
+```sql
+ALTER TABLE Students
+ADD email VARCHAR(100);
+```
+
+### 2. MODIFY COLUMN
+
+**Purpose:** Changes the data type or size of an existing column.
+
+```sql
+ALTER TABLE Students
+MODIFY name VARCHAR(100);
+```
+
+### 3. CHANGE COLUMN
+
+**Purpose:** Renames a column and can also change its data type.
+
+```sql
+ALTER TABLE Students
+CHANGE name student_name VARCHAR(100);
+```
+
+### 4. RENAME COLUMN
+
+**Purpose:** Changes only the column name.
+
+```sql
+ALTER TABLE Students
+RENAME COLUMN student_name TO full_name;
+```
+
+### 5. DROP COLUMN
+
+**Purpose:** Deletes a column from an existing table.
+
+```sql
+ALTER TABLE Students
+DROP COLUMN email;
+```
+
+### 6. RENAME TABLE
+
+**Purpose:** Changes the name of an existing table.
+
+```sql
+ALTER TABLE Students
+RENAME TO University_Students;
+```
+
+### Important Notes
+
+- `ADD` → Adds a new column.
+- `MODIFY` → Changes column data type or size.
+- `CHANGE` → Renames a column and can change its data type.
+- `RENAME COLUMN` → Changes column name only.
+- `DROP COLUMN` → Deletes a column.
+- `RENAME TO` → Changes table name.
