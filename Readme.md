@@ -220,7 +220,7 @@ DROP DATABASE University;
 - **FOREIGN KEY:** Connects two tables using a related column.
 
 ## Create Table in MySQL
-
+**Table:** A table in MYSQL is a collection of data arranged in rows and columns. 
 **Definition:** CREATE TABLE command is used to create a new table inside a database.
 
 **Example:**
