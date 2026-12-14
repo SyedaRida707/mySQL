@@ -182,7 +182,7 @@ DROP DATABASE University;
 | Numeric | SMALLINT | 2 Bytes (-32,768 to 32,767) | Medium-sized numbers store karne ke liye | `32000` |
 | Numeric | INT | 4 Bytes (-2,147,483,648 to 2,147,483,647) | Normal whole numbers store karne ke liye | `101` |
 | Numeric | BIGINT | 8 Bytes | Very large whole numbers store karne ke liye | `1234567890` |
-| Numeric | DECIMAL(P,S) | Up to 65 digits | Exact decimal values / money store karne ke liye | `12345.90` |
+| Numeric | DECIMAL(P,S) P = total digits, S = decimal digits| Up to 65 digits | Exact decimal values / money store karne ke liye | `12345.90` |
 | Numeric | FLOAT | 4 Bytes | Approximate decimal values store karne ke liye | `123.45` |
 | Numeric | DOUBLE | 8 Bytes | Higher precision approximate decimal values store karne ke liye | `12345.6789` |
 | String / Text | CHAR(n) | Fixed length (0–255) | Fixed-length text store karne ke liye | `'Ali'` |
@@ -194,4 +194,28 @@ DROP DATABASE University;
 | Date & Time | TIMESTAMP | 4 Bytes (1970 to 2038) | Date aur time store karne ke liye, often automatic timestamps | `'2026-12-13 14:30:00'` |
 | Boolean | BOOLEAN | Stored as TINYINT (1) | True / False values store karne ke liye | `0 (FALSE), 1 (TRUE)` |
 
+
+## MySQL Constraints
+
+**Definition:** Constraints are rules applied to table columns to control and validate the data stored in a database.
+
+| Constraint | Description / Purpose | Example |
+|---|---|---|
+| NOT NULL | Prevents NULL values. | `username VARCHAR(50) NOT NULL` |
+| UNIQUE | Ensures all values are unique. | `email VARCHAR(100) UNIQUE` |
+| DEFAULT | Automatically assigns a default value if no value is provided. | `status VARCHAR(10) DEFAULT 'active'` |
+| CHECK | Validates a condition before inserting or updating data. | `age INT CHECK (age >= 18)` |
+| PRIMARY KEY | Uniquely identifies each record in a table. | `user_id INT PRIMARY KEY` |
+| AUTO_INCREMENT | Automatically increases numeric values for new records. | `user_id INT AUTO_INCREMENT` |
+| FOREIGN KEY | Creates a relationship between two tables. | `FOREIGN KEY (role_id) REFERENCES Roles(role_id)` |
+
+### Important Notes
+
+- **NOT NULL:** Value cannot be empty (NULL).
+- **UNIQUE:** Duplicate values are not allowed.
+- **DEFAULT:** Sets a default value.
+- **CHECK:** Applies a condition.
+- **PRIMARY KEY:** Uniquely identifies each row.
+- **AUTO_INCREMENT:** Automatically generates the next numeric value.
+- **FOREIGN KEY:** Connects two tables using a related column.
 
