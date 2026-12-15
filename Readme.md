@@ -349,3 +349,113 @@ RENAME TO University_Students;
 - `RENAME COLUMN` → Changes column name only.
 - `DROP COLUMN` → Deletes a column.
 - `RENAME TO` → Changes table name.
+
+
+# Data Store in MySQL
+
+## 1. What is INSERT INTO?
+
+- `INSERT INTO` is used to store or insert new records (rows) into a table.
+- `VALUES` specifies the data that we want to insert.
+
+## 2. Syntax
+
+```sql
+INSERT INTO table_name (column1, column2, column3)
+VALUES (value1, value2, value3);
+```
+
+## 3. Create a Table
+
+```sql
+CREATE TABLE Students (
+    student_id INT PRIMARY KEY AUTO_INCREMENT,
+    name VARCHAR(50) NOT NULL,
+    age INT,
+    course VARCHAR(50)
+);
+```
+
+## 4. Insert a Single Record
+
+```sql
+INSERT INTO Students (name, age, course)
+VALUES ('Ali', 20, 'BSCS');
+```
+
+## 5. Insert Multiple Records
+
+We can insert multiple records using a single INSERT INTO statement.
+
+```sql
+INSERT INTO Students (name, age, course)
+VALUES
+('Ahmed', 21, 'BSCS'),
+('Sara', 19, 'BBA'),
+('Ayesha', 20, 'BSIT');
+```
+
+## 6. INSERT Without Column Names
+
+We can insert data without specifying column names.
+
+**Syntax:**
+
+```sql
+INSERT INTO table_name
+VALUES (value1, value2, value3);
+```
+
+**Example:**
+
+```sql
+INSERT INTO Students
+VALUES (5, 'Usman', 22, 'BSCS');
+```
+
+- Values must follow the exact order of table columns.
+- We must provide a value for every column, unless a suitable default or `DEFAULT` value is used.
+
+## 7. INSERT with AUTO_INCREMENT
+
+- `AUTO_INCREMENT` automatically generates a numeric ID.
+- We don't need to provide the ID manually.
+- MySQL assigns the next available value.
+
+**Example:**
+
+```sql
+INSERT INTO Students (name, age, course)
+VALUES ('Hassan', 21, 'BSCS');
+```
+
+## 8. Insert Using DEFAULT
+
+We can use `DEFAULT` to insert a column's default value.
+
+```sql
+INSERT INTO Students (name, age, course)
+VALUES ('Fatima', DEFAULT, 'BSCS');
+```
+
+## 9. View Stored Data
+
+We use `SELECT` to retrieve and display stored records.
+
+```sql
+SELECT * FROM Students;
+```
+
+- `SELECT` retrieves data.
+- `*` selects all columns.
+- `FROM` specifies the table name.
+
+## 10. Important Points
+
+- `INSERT INTO` adds new records to a table.
+- `VALUES` provides the data to insert.
+- Text values are written inside single quotes.
+- Numeric values are usually written without quotes.
+- Multiple records can be inserted in one query.
+- `AUTO_INCREMENT` generates IDs automatically.
+- Always match the values with their respective columns.
