@@ -455,7 +455,7 @@ ALTER COLUMN age SET DEFAULT 18;
 ```
 
 **Explanation:**
-
+- `COLUMN` is optional, not mandatory.
 - `ALTER TABLE` → Modifies an existing table.
 - `ALTER COLUMN` → Modifies a column's properties.
 - `SET DEFAULT 18` → Sets 18 as the default value for the age column.
