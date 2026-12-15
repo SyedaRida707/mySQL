@@ -492,20 +492,6 @@ ALTER COLUMN age DROP DEFAULT;
 - `DROP DEFAULT` → Removes a default value.
 - We can set or remove DEFAULT values even after creating a table using `ALTER TABLE`.
 
-
-
-## 9. View Stored Data
-
-We use `SELECT` to retrieve and display stored records.
-
-```sql
-SELECT * FROM Students;
-```
-
-- `SELECT` retrieves data.
-- `*` selects all columns.
-- `FROM` specifies the table name.
-
 ## 10. Important Points
 
 - `INSERT INTO` adds new records to a table.
@@ -515,3 +501,111 @@ SELECT * FROM Students;
 - Multiple records can be inserted in one query.
 - `AUTO_INCREMENT` generates IDs automatically.
 - Always match the values with their respective columns.
+
+# DELETE, TRUNCATE, DROP & UPDATE in MySQL
+
+## 1. DELETE ROW
+
+`DELETE` is used to delete specific rows or all rows from a table.
+
+### Delete a Specific Row
+
+```sql
+DELETE FROM Students
+WHERE id = 1;
+````
+
+**Explanation:**
+
+- `DELETE FROM` → Deletes data from a table.
+- `WHERE` → Specifies which row to delete.
+- `id = 1` → Deletes the row whose ID is 1.
+
+### **Delete All Rows**
+
+```
+DELETE FROM Students;
+```
+
+This deletes all rows but keeps the table structure.
+
+## **2. TRUNCATE TABLE**
+
+`TRUNCATE` is used to delete all data from a table while keeping its structure.
+
+```
+TRUNCATE TABLE Students;
+```
+
+**Remember:**
+
+- Deletes all rows.
+- Keeps the table structure and columns.
+- Resets AUTO_INCREMENT to its initial value in MySQL.
+
+## **3. DROP TABLE**
+
+`DROP TABLE` is used to delete the entire table, including its data and structure.
+
+```
+DROP TABLE Students;
+```
+
+**Remember:**
+
+- Deletes all table data.
+- Deletes the table structure.
+- The table no longer exists.
+
+## **4. UPDATE QUERY**
+
+`UPDATE` is used to modify existing data in a table.
+
+### **Update a Specific Row**
+
+```
+UPDATE Students
+SET name = 'Rida'
+WHERE id = 1;
+```
+
+**Explanation:**
+
+- `UPDATE` → Specifies the table to update.
+- `SET` → Specifies the new value.
+- `WHERE` → Specifies which row to update.
+
+### **Update Multiple Columns**
+
+```
+UPDATE Students
+SET name = 'Rida', age = 21
+WHERE id = 1;
+```
+
+### **Update All Rows**
+
+```
+UPDATE Students
+SET age = 20;
+```
+
+This updates the age of every row because there is no WHERE condition.
+
+## **Remember: Difference Between DELETE, TRUNCATE & DROP**
+
+| Command  | Deletes Rows | Deletes Table Structure |
+| -------- | ------------ | ----------------------- |
+| DELETE   | Yes          | No                      |
+| TRUNCATE | All rows     | No                      |
+| DROP     | All rows     | Yes                     |
+
+### **Important Notes**
+
+- `DELETE` → Deletes specific rows or all rows.
+- `TRUNCATE` → Deletes all table data.
+- `DROP` → Deletes the entire table.
+- `UPDATE` → Modifies existing data.
+- Always use `WHERE` when you want to delete or update specific rows.
+
+**Warning:** Without `WHERE`, DELETE and UPDATE affect all rows.
