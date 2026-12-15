@@ -442,7 +442,25 @@ INSERT INTO Students (name, age, course)
 VALUES ('Hassan', 21, 'BSCS');
 ```
 
-## 8. Insert Using DEFAULT
+## 8. Set DEFAULT Value Using ALTER TABLE
+
+We can set a DEFAULT value even after creating a table using `ALTER TABLE`.
+
+
+### 1. Set DEFAULT Value
+
+```sql
+ALTER TABLE Students
+ALTER COLUMN age SET DEFAULT 18;
+```
+
+**Explanation:**
+
+- `ALTER TABLE` → Modifies an existing table.
+- `ALTER COLUMN` → Modifies a column's properties.
+- `SET DEFAULT 18` → Sets 18 as the default value for the age column.
+
+### 2. Insert Using DEFAULT
 
 We can use `DEFAULT` to insert a column's default value.
 
@@ -450,6 +468,31 @@ We can use `DEFAULT` to insert a column's default value.
 INSERT INTO Students (name, age, course)
 VALUES ('Fatima', DEFAULT, 'BSCS');
 ```
+
+**Result:**
+
+| id | name | age | course |
+|---|---|---|---|
+| 1 | Fatima | 18 | BSCS |
+
+MySQL automatically inserts 18 because it is the default value of the age column.
+
+### 3. Remove DEFAULT Value
+
+We can also remove a previously set default value.
+
+```sql
+ALTER TABLE Students
+ALTER COLUMN age DROP DEFAULT;
+```
+
+### Remember
+
+- `SET DEFAULT` → Sets a default value.
+- `DROP DEFAULT` → Removes a default value.
+- We can set or remove DEFAULT values even after creating a table using `ALTER TABLE`.
+
+
 
 ## 9. View Stored Data
 
