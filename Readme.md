@@ -416,6 +416,19 @@ VALUES (5, 'Usman', 22, 'BSCS');
 - Values must follow the exact order of table columns.
 - We must provide a value for every column, unless a suitable default or `DEFAULT` value is used.
 
+If we use an INSERT query without specifying column names, we must provide values for all columns in the correct order.
+
+If a column has AUTO_INCREMENT, we can use NULL to let MySQL automatically generate its value.
+
+- NULL → Can be used to generate an AUTO_INCREMENT value.
+
+**Example:**
+
+```sql
+INSERT INTO Students
+VALUES (NULL ,'rida', 21, 'BSCS');
+```
+
 ## 7. INSERT with AUTO_INCREMENT
 
 - `AUTO_INCREMENT` automatically generates a numeric ID.
