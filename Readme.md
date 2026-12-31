@@ -849,7 +849,7 @@ Examples:
 
 `ORDER BY` is used to arrange data in ascending or descending order.
 
-We can sort data by budget, name, location, or any other column.
+We can sort data by age, name, location, or any other column.
 
 ### A. Ascending Order (ASC)
 
