@@ -1074,7 +1074,7 @@ FROM students;
 
 **Output:**
 
-| Original | UPPER() |
+| name | capital |
 |---|---|
 | rida | RIDA |
 | rahim | RAHIM |
@@ -1093,7 +1093,7 @@ FROM students;
 
 **Output:**
 
-| Original | LOWER() |
+| name | small |
 |---|---|
 | RIDA | rida |
 | ATRUBA | atruba |
@@ -1106,13 +1106,13 @@ Joins two or more strings together.
 **Example:**
 
 ```sql
-SELECT CONCAT(name, '@', location) AS special_words
+SELECT name, location, CONCAT(name, '@', location) AS special_words
 FROM students;
 ```
 
 **Output:**
 
-| name | location | CONCAT() |
+| name | location | special_words |
 |---|---|---|
 | rida | karachi | rida@karachi |
 | atruba | dubai | atruba@dubai |
@@ -1160,7 +1160,7 @@ FROM students;
 
 **Output:**
 
-| dept_name | Length_name |
+| name | Length_name |
 |---|---|
 | HR | 2 |
 | IT | 2 |
