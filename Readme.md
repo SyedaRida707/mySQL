@@ -1036,17 +1036,13 @@ SELECT * FROM students
 WHERE location IN ('lahore', 'karachi);
 ```
 
-### 4. Display Top 3 Departments With the Highest Budget.
+### 4. Display Top 3 Records With the Highest age.
 
 ```sql
-SELECT * FROM department
-ORDER BY budget DESC
+SELECT * FROM students
+ORDER BY age DESC
 LIMIT 3;
 ```
-
-**Meaning:** Displays the 3 departments with the highest budgets.
-
----
 
 # 6. String Functions
 
