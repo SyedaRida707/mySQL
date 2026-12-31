@@ -1004,7 +1004,7 @@ LIMIT count;
 ### Example
 
 ```sql
-SELECT * FROM department
+SELECT * FROM students
 ORDER BY student_id DESC
 LIMIT 4;
 ```
