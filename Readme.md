@@ -888,10 +888,10 @@ ORDER BY name ASC;
 
 ```sql
 SELECT * FROM department
-ORDER BY budget DESC;
+ORDER BY student_id DESC;
 ```
 
-**Meaning:** Returns all departments sorted by budget from highest to lowest.
+**Meaning:** Returns all records sorted by student_id from highest to lowest.
 
 ---
 
