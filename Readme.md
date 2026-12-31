@@ -1068,17 +1068,17 @@ Converts lowercase letters into uppercase letters.
 **Example:**
 
 ```sql
-SELECT dept_name, UPPER(dept_name)
-FROM department;
+SELECT name, UPPER(name) AS capital
+FROM students;
 ```
 
 **Output:**
 
 | Original | UPPER() |
 |---|---|
-| hr | HR |
-| it | IT |
-| sales | SALES |
+| rida | RIDA |
+| rahim | RAHIM |
+| ranain | RANAIN |
 
 ## B. LOWER()
 
@@ -1087,17 +1087,17 @@ Converts uppercase letters into lowercase letters.
 **Example:**
 
 ```sql
-SELECT dept_name, LOWER(dept_name)
-FROM department;
+SELECT name, LOWER(name) AS small
+FROM students;
 ```
 
 **Output:**
 
 | Original | LOWER() |
 |---|---|
-| HR | hr |
-| IT | it |
-| SALES | sales |
+| RIDA | rida |
+| ATRUBA | atruba |
+| MAMA | mama |
 
 ## C. CONCAT()
 
@@ -1106,16 +1106,16 @@ Joins two or more strings together.
 **Example:**
 
 ```sql
-SELECT CONCAT(dept_name, '-', location)
-FROM department;
+SELECT CONCAT(name, '@', location) AS special_words
+FROM students;
 ```
 
 **Output:**
 
-| dept_name | location | CONCAT() |
+| name | location | CONCAT() |
 |---|---|---|
-| HR | New York | HR-New York |
-| IT | Chicago | IT-Chicago |
+| rida | karachi | rida@karachi |
+| atruba | dubai | atruba@dubai |
 
 ## D. SUBSTRING()
 
@@ -1136,7 +1136,7 @@ SUBSTRING(string, start, length)
 ```sql
 SELECT location,
 SUBSTRING(location, 1, 3) AS Short_Name
-FROM department;
+FROM students;
 ```
 
 **Output:**
@@ -1154,13 +1154,13 @@ Returns the length of a string in bytes.
 **Example:**
 
 ```sql
-SELECT dept_name, LENGTH(dept_name) AS Len
-FROM department;
+SELECT name, LENGTH(name) AS Length_name
+FROM students;
 ```
 
 **Output:**
 
-| dept_name | Len |
+| dept_name | Length_name |
 |---|---|
 | HR | 2 |
 | IT | 2 |
@@ -1173,7 +1173,7 @@ Removes extra spaces from the beginning and ending of a string.
 **Example:**
 
 ```sql
-SELECT TRIM(location)
+SELECT TRIM(location) AS remove_space
 FROM department;
 ```
 
