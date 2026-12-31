@@ -721,3 +721,10 @@ WHERE student_id = 1;
 ```sql
 SELECT * FROM students;
 ```
+
+## 2. Select Specific Columns
+
+- We can select only the columns we need.
+```sql
+SELECT name, email FROM students;
+```
