@@ -633,6 +633,17 @@ Create a table named `Students` with the following columns:
 - `age` → INT, CHECK (age >= 18)
 - `course` → VARCHAR(50), DEFAULT 'BSCS'
 
+## Answer
+```sql
+CREATE TABLE students(
+student_id INT PRIMARY KEY AUTO_INCREMENT,
+name VARCHAR(50) NOT NULL,
+email VARCHAR(50) UNIQUE,
+age INT CHECK (age >= 18),
+course VARCHAR(50) DEFAULT 'BSCS'
+);
+```
+
 ### 3. Insert Records
 - Insert a single record of a student with your own details.
 - Insert multiple records of 3 students in a single query.
