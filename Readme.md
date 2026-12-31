@@ -972,15 +972,17 @@ LIMIT 2 OFFSET 2;
 
 - **OFFSET:** Number of rows to skip.
 - **COUNT:** Number of rows to fetch.
-- **Start:** Uses zero-based indexing (0 = first row).
+- **Start:** Uses zero-based indexing (0 = first row) means 0 row skip start 1 row.
 
--- Same result using comma syntax.
+```sql
+--Same result using comma syntax.
 SELECT * FROM students
 LIMIT 2, 2;
 
 -- Skip 2 records and display the next 2 records.
 SELECT * FROM students
 LIMIT 2 OFFSET 2;
+```
 
 # 4. LIMIT With Sorting
 
