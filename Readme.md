@@ -863,7 +863,7 @@ We can sort data by age, name, location, or any other column.
 SELECT * FROM students
 ORDER BY student_id ASC;
 ```
-**Meaning:** Returns all departments sorted by student_id from lowest to highest.
+**Meaning:** Returns all records sorted by student_id from lowest to highest.
 
 **Example 2: Without ASC**
 ```sql
