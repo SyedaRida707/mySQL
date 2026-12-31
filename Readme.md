@@ -1224,7 +1224,7 @@ FROM students;
 
 ```sql
 UPDATE students
-SET name = CONCAT(' ', dept_name, ' ')
+SET name = CONCAT(' ',name, ' ')
 WHERE student_id IN (1, 2, 3, 4);
 ```
 
