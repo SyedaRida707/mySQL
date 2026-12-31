@@ -1044,7 +1044,7 @@ ORDER BY age DESC
 LIMIT 3;
 ```
 
-# 6. String Functions
+# String Functions
 
 String functions help manipulate and work with text data in SQL.
 
