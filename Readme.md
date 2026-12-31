@@ -772,11 +772,11 @@ WHERE age = 21;
 
 ### LIKE Operator Patterns
 
-| Pattern | Meaning |
-|---|---|
-| `'S%'` | Starts with S |
-| `'%S'` | Ends with S |
-| `'%S%'` | Contains S |
+| Pattern | Meaning | Checking |
+|---|---|---|
+| `'S%'` | Starts with S | Checks from the left side (beginning). |
+| `'%S'` | Ends with S | Checks from the right side (ending). |
+| `'%S%'` | Contains S | Checks both sides and the middle (anywhere). |
 
 **Note:** It doesn't matter whether we give letters in small or capital (depending on database collation).
 
