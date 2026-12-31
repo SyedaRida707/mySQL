@@ -1199,7 +1199,7 @@ LOWER(location) AS locationLOWER
 FROM students;
 ```
 
-### 3. Combine Department Name and Location
+### 3. Combine Name and Location
 
 ```sql
 SELECT CONCAT(name, '-', location) AS name_location
