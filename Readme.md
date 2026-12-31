@@ -887,7 +887,7 @@ ORDER BY name ASC;
 **Example:**
 
 ```sql
-SELECT * FROM department
+SELECT * FROM students
 ORDER BY student_id DESC;
 ```
 
@@ -910,15 +910,15 @@ LIMIT 3;
 
 **Meaning:** Displays only the first 3 records.
 
-### Example 2: Get Top 5 Departments by Budget
+### Example 2: Get Top 5 records by student_id
 
 ```sql
 SELECT * FROM department
-ORDER BY budget DESC
+ORDER BY student_id DESC
 LIMIT 5;
 ```
 
-**Meaning:** Displays the 5 departments with the highest budgets.
+**Meaning:** Displays the 5 records with the highest student_id.
 
 ---
 
