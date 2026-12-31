@@ -696,3 +696,9 @@ WHERE student_id = 2;
 
 ### 5. Delete Records
 - Delete the student whose `student_id = 1`.
+
+## Answer
+```sql
+DELETE FROM students
+WHERE student_id = 1;
+```
