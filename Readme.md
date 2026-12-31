@@ -861,8 +861,9 @@ We can sort data by age, name, location, or any other column.
 
 ```sql
 SELECT * FROM students
-ORDER BY age ASC;
+ORDER BY student_id ASC;
 ```
+**Meaning:** Returns all departments sorted by student_id from lowest to highest.
 
 **Example 2: Without ASC**
 ```sql
@@ -877,15 +878,6 @@ SELECT * FROM students
 ORDER BY name ASC;
 ```
 - Remember: Writing ASC is optional because it is the default sorting order.
-
-**Example:**
-
-```sql
-SELECT * FROM department
-ORDER BY budget ASC;
-```
-
-**Meaning:** Returns all departments sorted by budget from lowest to highest.
 
 ### B. Descending Order (DESC)
 
