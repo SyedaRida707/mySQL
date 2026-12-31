@@ -1213,24 +1213,24 @@ SELECT SUBSTRING(UPPER(location), 1, 4) AS Short_Name
 FROM students;
 ```
 
-### 5. Find Department Name Length
+### 5. Find Name Length
 
 ```sql
 SELECT name, LENGTH(name) AS Length_name
 FROM students;
 ```
 
-### 6. Update Department Names by Adding Spaces
+### 6. Update Names by Adding Spaces
 
 ```sql
 UPDATE students
 SET name = CONCAT(' ', dept_name, ' ')
-WHERE dept_id IN (1, 2, 3, 4);
+WHERE student_id IN (1, 2, 3, 4);
 ```
 
 **Meaning:** Adds a space before and after the students name for the selected records.
 
-### 7. Remove Extra Spaces From Department Names
+### 7. Remove Extra Spaces From Names
 
 ```sql
 SELECT TRIM(name) AS space_Remove
