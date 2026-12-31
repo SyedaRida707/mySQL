@@ -1054,7 +1054,7 @@ They are used to change text, combine strings, extract parts of strings, calcula
 
 | Function | Definition | Example | Output |
 |---|---|---|---|
-| `UPPER()` | Converts text to uppercase | `SELECT UPPER(dept_name) FROM department;` | hr → HR |
+| `UPPER()` | Converts text to uppercase | `SELECT UPPER(name) AS Capital FROM students;` | rida → RIDA |
 | `LOWER()` | Converts text to lowercase | `SELECT LOWER(dept_name) FROM department;` | HR → hr |
 | `CONCAT()` | Joins two or more strings | `SELECT CONCAT(dept_name, '-', location) FROM department;` | HR-New York |
 | `SUBSTRING()` | Extracts part of a string | `SELECT SUBSTRING(location, 1, 4) FROM department;` | New (from New York) |
