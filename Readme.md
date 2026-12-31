@@ -786,11 +786,11 @@ WHERE age = 21;
 
 | Symbol / Keyword | Meaning / Use | Example |
 |---|---|---|
-| `AND` | Both conditions must be true | `WHERE location = 'Karachi' AND budget > 250000` |
-| `OR` | Either condition can be true | `WHERE location = 'Karachi' OR budget < 200000` |
+| `AND` | Both conditions must be true | `WHERE location = 'Karachi' AND age > 18` |
+| `OR` | Either condition can be true | `WHERE location = 'Karachi' OR age < 25` |
 | `NOT` | Negates a condition | `WHERE NOT location = 'Karachi'` |
-| `IS NULL` | Checks for NULL value | `WHERE budget IS NULL` |
-| `IS NOT NULL` | Checks for NOT NULL value | `WHERE budget IS NOT NULL` |
+| `IS NULL` | Checks for NULL value | `WHERE location IS NULL` |
+| `IS NOT NULL` | Checks for NOT NULL value | `WHERE location IS NOT NULL` |
 
 ---
 
