@@ -771,6 +771,7 @@ WHERE age = 21;
 | `NOT LIKE` | Does not match pattern | `WHERE name NOT LIKE 'a%'` |
 
 ### LIKE Operator Patterns
+## Examples Using %
 
 | Pattern | Meaning | Checking |
 |---|---|---|
@@ -779,6 +780,55 @@ WHERE age = 21;
 | `'%S%'` | Contains S | Checks both sides and the middle (anywhere). |
 
 **Note:** It doesn't matter whether we give letters in small or capital (depending on database collation).
+
+## Examples Using _
+- Each underscore (`_`) represents exactly one character.
+- The number of underscores determines the number of character positions.
+
+```sql
+-- Names containing exactly 4 characters.
+SELECT * FROM students
+WHERE name LIKE '____';
+
+-- Names containing exactly 5 characters.
+SELECT * FROM students
+WHERE name LIKE '_____';
+
+-- Names starting with A and having exactly 4 characters.
+SELECT * FROM students
+WHERE name LIKE 'A___';
+
+-- Names starting with A and having exactly 3 characters.
+SELECT * FROM students
+WHERE name LIKE 'A__';
+```
+
+### Understanding A___
+
+| Pattern | Meaning |
+|---|---|
+| `A` | First character must be A. |
+| `_` | Second character can be anything. |
+| `_` | Third character can be anything. |
+| `_` | Fourth character can be anything. |
+
+**Total = 4 characters.**
+
+Examples:
+
+- `Aman` → Match
+- `Arif` → Match
+- `Ali` → No Match (only 3 characters)
+- `Ahmed` → No Match (5 characters)
+
+### Important Points
+
+1. `%` represents zero or more characters.
+2. `_` represents exactly one character.
+3. `A%` means names starting with A, with any number of characters after A.
+4. `%A` means names ending with A.
+5. `%A%` means names containing A anywhere.
+6. `A___` means names starting with A and having exactly 4 characters in total.
 
 ---
 
