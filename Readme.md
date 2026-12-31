@@ -675,7 +675,8 @@ VALUES (NULL, 'ATRUBA', 'atruba@gmail.com', 22, DEFAULT);
 -- This saves time because we don't need to write a separate INSERT query for every record.
 
 INSERT INTO students(name, email, age)
-VALUES ('MUTIB', 'mutib@gmail.com', 18),
+VALUES ('MUQSIT', 'muqsit@gmail.com', 18),
+       ('MUTIB', 'mutib@gmail.com', 18),
        ('MUHIB', 'muhib@gmail.com', 18);
 ```
 
