@@ -609,3 +609,9 @@ This updates the age of every row because there is no WHERE condition.
 - Always use `WHERE` when you want to delete or update specific rows.
 
 **Warning:** Without `WHERE`, DELETE and UPDATE affect all rows.
+
+# Let's Practice – MySQL
+
+### 1. Create Database
+- Create a database named `UniDB`.
+- Switch to that database.
