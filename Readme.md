@@ -766,9 +766,9 @@ WHERE age = 21;
 | `<=` | Less than or equal | `WHERE age <= 25` |
 | `BETWEEN ... AND` | Range (includes starting and ending values) | `WHERE age BETWEEN 18 AND 25` |
 | `IN` | Matches any value in the list | `WHERE age IN (18, 25)` |
-| `NOT IN` | Excludes values in the list | `WHERE location NOT IN ('Karachi')` |
-| `LIKE` | Pattern matching | `WHERE dept_name LIKE 'S%'` |
-| `NOT LIKE` | Does not match pattern | `WHERE dept_name NOT LIKE 'a%'` |
+| `NOT IN` | Excludes values in the list | `WHERE age NOT IN (18)` |
+| `LIKE` | Pattern matching | `WHERE name LIKE 'S%'` |
+| `NOT LIKE` | Does not match pattern | `WHERE name NOT LIKE 'a%'` |
 
 ### LIKE Operator Patterns
 
