@@ -668,6 +668,15 @@ VALUES ('SAHOON', 'sahoon@gmail.com', 21, DEFAULT);
 -- DEFAULT inserts the predefined course value.
 INSERT INTO students
 VALUES (NULL, 'ATRUBA', 'atruba@gmail.com', 22, DEFAULT);
+
+
+-- 4. Insert Multiple Records in a Single Query.
+-- We can insert multiple rows by separating each set of values with a comma.
+-- This saves time because we don't need to write a separate INSERT query for every record.
+
+INSERT INTO students(name, email, age)
+VALUES ('MUTIB', 'mutib@gmail.com', 18),
+       ('MUHIB', 'muhib@gmail.com', 18);
 ```
 
 ### 4. Update Records
