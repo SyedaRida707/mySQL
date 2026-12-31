@@ -857,6 +857,28 @@ We can sort data by age, name, location, or any other column.
 - It is the default sorting order.
 - For text, it sorts A to Z.
 
+### A. Ascending Order (ASC)
+
+- `ASC` stands for Ascending Order.
+- It sorts numeric values from smallest to largest.
+- For text, it sorts alphabetically from A to Z.
+- `ASC` is the default sorting order in MySQL.
+
+**Example 1: Using ASC**
+
+```sql
+SELECT * FROM students
+ORDER BY age ASC;
+Example 2: Without ASC
+SELECT * FROM students
+ORDER BY age;
+- Both queries produce the same sorting order because ASC is the default.
+
+Example 3: Sorting Text A to Z
+SELECT * FROM students
+ORDER BY name ASC;
+Remember: Writing ASC is optional because it is the default sorting order.
+
 **Example:**
 
 ```sql
