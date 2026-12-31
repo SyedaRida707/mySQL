@@ -913,7 +913,7 @@ LIMIT 3;
 ### Example 2: Get Top 5 records by student_id
 
 ```sql
-SELECT * FROM department
+SELECT * FROM students
 ORDER BY student_id DESC
 LIMIT 5;
 ```
@@ -932,20 +932,6 @@ LIMIT 5;
 SELECT * FROM table_name
 LIMIT offset, count;
 ```
-
-Or:
-
-```sql
-SELECT * FROM table_name
-LIMIT count OFFSET offset;
-```
-
-### Explanation
-
-- **OFFSET:** Number of rows to skip.
-- **COUNT:** Number of rows to fetch.
-- **Start:** Uses zero-based indexing (0 = first row).
-
 ### Example 1
 
 ```sql
@@ -965,6 +951,36 @@ LIMIT 10, 10;
 **Meaning:** Skips the first 10 rows and fetches the next 10 rows (rows 11 to 20).
 
 ---
+
+Or:
+
+```sql
+SELECT * FROM table_name
+LIMIT count OFFSET offset;
+```
+### Example 1
+
+```sql
+SELECT * FROM students
+LIMIT 2 OFFSET 2;
+```
+
+- LIMIT 2 → Display 2 records.
+- OFFSET 2 → Skip the first 2 records.
+
+### Explanation
+
+- **OFFSET:** Number of rows to skip.
+- **COUNT:** Number of rows to fetch.
+- **Start:** Uses zero-based indexing (0 = first row).
+
+-- Same result using comma syntax.
+SELECT * FROM students
+LIMIT 2, 2;
+
+-- Skip 2 records and display the next 2 records.
+SELECT * FROM students
+LIMIT 2 OFFSET 2;
 
 # 4. LIMIT With Sorting
 
