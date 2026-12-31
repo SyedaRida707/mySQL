@@ -683,5 +683,16 @@ VALUES ('MUTIB', 'mutib@gmail.com', 18),
 - Update the email of one student.
 - Change the age of the student whose `student_id = 2` to `25`.
 
+## Answer
+```sql
+UPDATE students
+SET email = 'rida123@gmail.com'
+WHERE student_id = 1;
+
+UPDATE students
+SET age = 25
+WHERE student_id = 2;
+```
+
 ### 5. Delete Records
 - Delete the student whose `student_id = 1`.
