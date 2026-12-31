@@ -728,3 +728,13 @@ SELECT * FROM students;
 ```sql
 SELECT name, email FROM students;
 ```
+
+## 3. Column Alias (AS)
+
+- AS is used to give a temporary name to a column in the result.
+```sql
+SELECT name AS student_name
+FROM students;
+```
+- Here, name will appear as student_name in the result.
+- It does not change the original column name in the table.
