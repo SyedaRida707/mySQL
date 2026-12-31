@@ -751,3 +751,137 @@ SELECT name AS STUDENT_NAME FROM students;
 SELECT * FROM students
 WHERE age = 21;
 ```
+
+# SQL WHERE Clause Operators
+
+## 1. WHERE Clause Operators – Comparison Operators
+
+| Symbol / Keyword | Meaning / Use | Example |
+|---|---|---|
+| `=` | Equal to | `WHERE location = 'Karachi'` |
+| `<>` or `!=` | Not equal to | `WHERE location != 'Karachi'` |
+| `>` | Greater than | `WHERE budget > 300000` |
+| `<` | Less than | `WHERE budget < 250000` |
+| `>=` | Greater than or equal | `WHERE budget >= 300000` |
+| `<=` | Less than or equal | `WHERE budget <= 400000` |
+| `BETWEEN ... AND` | Range (includes starting and ending values) | `WHERE budget BETWEEN 200000 AND 400000` |
+| `IN` | Matches any value in the list | `WHERE location IN ('Karachi', 'Lahore')` |
+| `NOT IN` | Excludes values in the list | `WHERE location NOT IN ('Karachi')` |
+| `LIKE` | Pattern matching | `WHERE dept_name LIKE 'S%'` |
+| `NOT LIKE` | Does not match pattern | `WHERE dept_name NOT LIKE 'a%'` |
+
+### LIKE Operator Patterns
+
+| Pattern | Meaning |
+|---|---|
+| `'S%'` | Starts with S |
+| `'%S'` | Ends with S |
+| `'%S%'` | Contains S |
+
+**Note:** It doesn't matter whether we give letters in small or capital (depending on database collation).
+
+---
+
+## 2. WHERE Clause Operators – Logical & NULL Operators
+
+| Symbol / Keyword | Meaning / Use | Example |
+|---|---|---|
+| `AND` | Both conditions must be true | `WHERE location = 'Karachi' AND budget > 250000` |
+| `OR` | Either condition can be true | `WHERE location = 'Karachi' OR budget < 200000` |
+| `NOT` | Negates a condition | `WHERE NOT location = 'Karachi'` |
+| `IS NULL` | Checks for NULL value | `WHERE budget IS NULL` |
+| `IS NOT NULL` | Checks for NOT NULL value | `WHERE budget IS NOT NULL` |
+
+---
+
+## 3. Important SQL Examples
+
+### Select all columns
+
+```sql
+SELECT * FROM department;
+```
+
+### Select specific columns
+
+```sql
+SELECT dept_name, budget
+FROM department;
+```
+
+### Use WHERE clause
+
+```sql
+SELECT *
+FROM department
+WHERE location = 'Karachi';
+```
+
+### Use BETWEEN
+
+```sql
+SELECT *
+FROM department
+WHERE budget BETWEEN 200000 AND 400000;
+```
+
+### Use IN
+
+```sql
+SELECT *
+FROM department
+WHERE location IN ('Karachi', 'Lahore');
+```
+
+### Use AND
+
+```sql
+SELECT *
+FROM department
+WHERE location = 'Karachi'
+AND budget > 250000;
+```
+
+### Use OR
+
+```sql
+SELECT *
+FROM department
+WHERE location = 'Karachi'
+OR budget < 200000;
+```
+
+### Use IS NULL
+
+```sql
+SELECT *
+FROM department
+WHERE budget IS NULL;
+```
+
+### Use IS NOT NULL
+
+```sql
+SELECT *
+FROM department
+WHERE budget IS NOT NULL;
+```
+
+### UPDATE Example
+
+```sql
+UPDATE department
+SET budget = NULL
+WHERE dept_id IN (4, 5);
+```
+
+---
+
+**Remember:**
+- `WHERE` is used to filter records based on a condition.
+- Comparison operators compare two values.
+- Logical operators combine multiple conditions.
+- `LIKE` is used for pattern matching.
+- `IN` checks multiple values.
+- `BETWEEN` checks a range.
+- `IS NULL` and `IS NOT NULL` check NULL values.
