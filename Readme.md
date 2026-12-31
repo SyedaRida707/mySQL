@@ -1059,7 +1059,7 @@ They are used to change text, combine strings, extract parts of strings, calcula
 | `CONCAT()` | Joins two or more strings | `SELECT CONCAT(name, '@', location) AS special_word FROM students;` | rida@karachi |
 | `SUBSTRING()` | Extracts part of a string | `SELECT SUBSTRING(location,1,4) start_char FROM students;` | kara (from Karachi) |
 | `LENGTH()` | Returns the length of a string in bytes | `SELECT LENGTH(location) AS length_location FROM students;` | Karachi → 7 |
-| `TRIM()` | Removes spaces from both ends | `SELECT TRIM(location) FROM students;` | Removes extra spaces |
+| `TRIM()` | Removes spaces from both ends | `SELECT TRIM(location) AS remove_space FROM students;` | Removes extra spaces |
 
 ## A. UPPER()
 
