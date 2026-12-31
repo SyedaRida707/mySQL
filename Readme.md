@@ -738,3 +738,13 @@ FROM students;
 ```
 - Here, name will appear as student_name in the result.
 - It does not change the original column name in the table.
+
+## 4. WHERE Clause
+
+- WHERE is used to filter records based on a specific condition.
+- It returns only those records that match the condition.
+- WHERE can also be used with UPDATE and DELETE queries.
+```sql
+SELECT * FROM students
+WHERE age = 21;
+```
