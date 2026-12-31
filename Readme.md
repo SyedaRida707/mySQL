@@ -758,8 +758,8 @@ WHERE age = 21;
 
 | Symbol / Keyword | Meaning / Use | Example |
 |---|---|---|
-| `=` | Equal to | `WHERE age = 'Karachi'` |
-| `<>` or `!=` | Not equal to | `WHERE age != 'Karachi'` |
+| `=` | Equal to | `WHERE age = 18` |
+| `<>` or `!=` | Not equal to | `WHERE age != 18` |
 | `>` | Greater than | `WHERE age > 18` |
 | `<` | Less than | `WHERE age < 20` |
 | `>=` | Greater than or equal | `WHERE age >= 18` |
