@@ -1005,15 +1005,14 @@ LIMIT count;
 
 ```sql
 SELECT * FROM department
-ORDER BY budget DESC
+ORDER BY student_id DESC
 LIMIT 4;
 ```
 
-**Meaning:** Displays the top 4 departments with the highest budgets.
+**Meaning:** Displays the top 4 records with the highest student_id.
 
----
 
-# 5. Let's Practice
+# Let's Practice
 
 ### 1. Display Departments Whose Names Start With 'N'.
 
