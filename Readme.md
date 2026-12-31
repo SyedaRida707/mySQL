@@ -843,4 +843,398 @@ Examples:
 | `IS NOT NULL` | Checks for NOT NULL value | `WHERE location IS NOT NULL` |
 
 ---
+# SQL Sorting, Limiting Results & String Functions
 
+# 1. Sorting Data (ORDER BY)
+
+`ORDER BY` is used to arrange data in ascending or descending order.
+
+We can sort data by budget, name, location, or any other column.
+
+### A. Ascending Order (ASC)
+
+- ASC means smallest to largest.
+- It is the default sorting order.
+- For text, it sorts A to Z.
+
+**Example:**
+
+```sql
+SELECT * FROM department
+ORDER BY budget ASC;
+```
+
+**Meaning:** Returns all departments sorted by budget from lowest to highest.
+
+### B. Descending Order (DESC)
+
+- DESC means largest to smallest.
+- For text, it sorts Z to A.
+
+**Example:**
+
+```sql
+SELECT * FROM department
+ORDER BY budget DESC;
+```
+
+**Meaning:** Returns all departments sorted by budget from highest to lowest.
+
+---
+
+# 2. Limiting Results (LIMIT)
+
+`LIMIT` is used to restrict the number of rows returned by a query.
+
+It helps us fetch only the required number of records.
+
+### Example 1: Get First 3 Records
+
+```sql
+SELECT * FROM department
+LIMIT 3;
+```
+
+**Meaning:** Displays only the first 3 records.
+
+### Example 2: Get Top 5 Departments by Budget
+
+```sql
+SELECT * FROM department
+ORDER BY budget DESC
+LIMIT 5;
+```
+
+**Meaning:** Displays the 5 departments with the highest budgets.
+
+---
+
+# 3. LIMIT With Start (OFFSET) and Count
+
+`OFFSET` is used to skip a specific number of rows, while `LIMIT` specifies how many rows to fetch.
+
+### Syntax
+
+```sql
+SELECT * FROM table_name
+LIMIT offset, count;
+```
+
+Or:
+
+```sql
+SELECT * FROM table_name
+LIMIT count OFFSET offset;
+```
+
+### Explanation
+
+- **OFFSET:** Number of rows to skip.
+- **COUNT:** Number of rows to fetch.
+- **Start:** Uses zero-based indexing (0 = first row).
+
+### Example 1
+
+```sql
+SELECT * FROM department
+LIMIT 0, 3;
+```
+
+**Meaning:** Skips 0 rows and fetches 3 rows (rows 1 to 3).
+
+### Example 2
+
+```sql
+SELECT * FROM department
+LIMIT 10, 10;
+```
+
+**Meaning:** Skips the first 10 rows and fetches the next 10 rows (rows 11 to 20).
+
+---
+
+# 4. LIMIT With Sorting
+
+We can use `ORDER BY` and `LIMIT` together to get a specific number of sorted records.
+
+### Syntax
+
+```sql
+SELECT * FROM table_name
+ORDER BY column_name ASC | DESC
+LIMIT count;
+```
+
+### Important Points
+
+- ASC → Smallest to largest (default).
+- DESC → Largest to smallest.
+
+### Example
+
+```sql
+SELECT * FROM department
+ORDER BY budget DESC
+LIMIT 4;
+```
+
+**Meaning:** Displays the top 4 departments with the highest budgets.
+
+---
+
+# 5. Let's Practice
+
+### 1. Display Departments Whose Names Start With 'N'.
+
+```sql
+SELECT * FROM department
+WHERE dept_name LIKE 'N%';
+```
+
+**Meaning:** Displays departments whose names start with N.
+
+### 2. Display Departments in New York With Budget Greater Than 200000.
+
+```sql
+SELECT * FROM department
+WHERE location = 'New York'
+AND budget > 200000;
+```
+
+**Meaning:** Displays departments located in New York whose budget is greater than 200000.
+
+### 3. Display Departments Located in New York, Dallas, or Chicago Using IN.
+
+```sql
+SELECT * FROM department
+WHERE location IN ('New York', 'Dallas', 'Chicago');
+```
+
+**Meaning:** Displays departments located in any of these three cities.
+
+### 4. Display Top 3 Departments With the Highest Budget.
+
+```sql
+SELECT * FROM department
+ORDER BY budget DESC
+LIMIT 3;
+```
+
+**Meaning:** Displays the 3 departments with the highest budgets.
+
+---
+
+# 6. String Functions
+
+String functions help manipulate and work with text data in SQL.
+
+They are used to change text, combine strings, extract parts of strings, calculate string length, and remove extra spaces.
+
+## String Functions Table
+
+| Function | Definition | Example | Output |
+|---|---|---|---|
+| `UPPER()` | Converts text to uppercase | `SELECT UPPER(dept_name) FROM department;` | hr → HR |
+| `LOWER()` | Converts text to lowercase | `SELECT LOWER(dept_name) FROM department;` | HR → hr |
+| `CONCAT()` | Joins two or more strings | `SELECT CONCAT(dept_name, '-', location) FROM department;` | HR-New York |
+| `SUBSTRING()` | Extracts part of a string | `SELECT SUBSTRING(location, 1, 4) FROM department;` | New (from New York) |
+| `LENGTH()` | Returns the length of a string in bytes | `SELECT LENGTH(dept_name) FROM department;` | HR → 2 |
+| `TRIM()` | Removes spaces from both ends | `SELECT TRIM(location) FROM department;` | Removes extra spaces |
+
+## A. UPPER()
+
+Converts lowercase letters into uppercase letters.
+
+**Example:**
+
+```sql
+SELECT dept_name, UPPER(dept_name)
+FROM department;
+```
+
+**Output:**
+
+| Original | UPPER() |
+|---|---|
+| hr | HR |
+| it | IT |
+| sales | SALES |
+
+## B. LOWER()
+
+Converts uppercase letters into lowercase letters.
+
+**Example:**
+
+```sql
+SELECT dept_name, LOWER(dept_name)
+FROM department;
+```
+
+**Output:**
+
+| Original | LOWER() |
+|---|---|
+| HR | hr |
+| IT | it |
+| SALES | sales |
+
+## C. CONCAT()
+
+Joins two or more strings together.
+
+**Example:**
+
+```sql
+SELECT CONCAT(dept_name, '-', location)
+FROM department;
+```
+
+**Output:**
+
+| dept_name | location | CONCAT() |
+|---|---|---|
+| HR | New York | HR-New York |
+| IT | Chicago | IT-Chicago |
+
+## D. SUBSTRING()
+
+Extracts a specific part of a string.
+
+**Syntax:**
+
+```sql
+SUBSTRING(string, start, length)
+```
+
+- String → Original text.
+- Start → Starting position (1-based indexing).
+- Length → Number of characters to extract.
+
+**Example:**
+
+```sql
+SELECT location,
+SUBSTRING(location, 1, 3) AS Short_Name
+FROM department;
+```
+
+**Output:**
+
+| location | Short_Name |
+|---|---|
+| New York | New |
+| Chicago | Chi |
+| Karachi | Kar |
+
+## E. LENGTH()
+
+Returns the length of a string in bytes.
+
+**Example:**
+
+```sql
+SELECT dept_name, LENGTH(dept_name) AS Len
+FROM department;
+```
+
+**Output:**
+
+| dept_name | Len |
+|---|---|
+| HR | 2 |
+| IT | 2 |
+| Sales | 5 |
+
+## F. TRIM()
+
+Removes extra spaces from the beginning and ending of a string.
+
+**Example:**
+
+```sql
+SELECT TRIM(location)
+FROM department;
+```
+
+**Meaning:** Removes unnecessary spaces from both sides of the location text.
+
+---
+
+# 7. More String Function Examples
+
+### 1. Convert Location Into Uppercase
+
+```sql
+SELECT *,
+UPPER(location) AS locationUPPER
+FROM department;
+```
+
+### 2. Convert Location Into Lowercase
+
+```sql
+SELECT *,
+LOWER(location) AS locationLOWER
+FROM department;
+```
+
+### 3. Combine Department Name and Location
+
+```sql
+SELECT CONCAT(dept_name, '-', location) AS name_location
+FROM department;
+```
+
+### 4. Extract First 4 Characters of Uppercase Location
+
+```sql
+SELECT SUBSTRING(UPPER(location), 1, 4) AS Short_Name
+FROM department;
+```
+
+### 5. Find Department Name Length
+
+```sql
+SELECT dept_name, LENGTH(dept_name) AS Len
+FROM department;
+```
+
+### 6. Update Department Names by Adding Spaces
+
+```sql
+UPDATE department
+SET dept_name = CONCAT(' ', dept_name, ' ')
+WHERE dept_id IN (1, 2, 3, 4);
+```
+
+**Meaning:** Adds a space before and after the department name for the selected departments.
+
+### 7. Remove Extra Spaces From Department Names
+
+```sql
+SELECT TRIM(dept_name) AS dept_name_Remove
+FROM department;
+```
+
+**Meaning:** Displays department names after removing spaces from both ends.
+
+---
+
+# 8. Important Points to Remember
+
+| Keyword / Function | Purpose |
+|---|---|
+| `ORDER BY` | Sorts records |
+| `ASC` | Smallest to largest / A to Z |
+| `DESC` | Largest to smallest / Z to A |
+| `LIMIT` | Restricts the number of records |
+| `OFFSET` | Skips a specific number of records |
+| `UPPER()` | Converts text to uppercase |
+| `LOWER()` | Converts text to lowercase |
+| `CONCAT()` | Joins strings |
+| `SUBSTRING()` | Extracts part of a string |
+| `LENGTH()` | Returns string length in bytes |
+| `TRIM()` | Removes spaces from both ends |
+
+**Note:** These examples use MySQL syntax. `LENGTH()` returns bytes; `CHAR_LENGTH()` returns the number of characters.
