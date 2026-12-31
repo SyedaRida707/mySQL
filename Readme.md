@@ -610,8 +610,36 @@ This updates the age of every row because there is no WHERE condition.
 
 **Warning:** Without `WHERE`, DELETE and UPDATE affect all rows.
 
-# Let's Practice – MySQL
+# Let's Practice MySQL
 
 ### 1. Create Database
 - Create a database named `UniDB`.
 - Switch to that database.
+
+## Answer
+
+```sql
+CREATE DATABASE unidb;
+USE unidb;
+```
+
+
+### 2. Create Table
+Create a table named `Students` with the following columns:
+
+- `student_id` → INT, PRIMARY KEY, AUTO_INCREMENT
+- `name` → VARCHAR(50), NOT NULL
+- `email` → VARCHAR(200), UNIQUE
+- `age` → INT, CHECK (age >= 18)
+- `course` → VARCHAR(50), DEFAULT 'BSCS'
+
+### 3. Insert Records
+- Insert a single record of a student with your own details.
+- Insert multiple records of 3 students in a single query.
+
+### 4. Update Records
+- Update the email of one student.
+- Change the age of the student whose `student_id = 2` to `25`.
+
+### 5. Delete Records
+- Delete the student whose `student_id = 1`.
