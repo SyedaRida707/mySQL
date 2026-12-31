@@ -1055,11 +1055,11 @@ They are used to change text, combine strings, extract parts of strings, calcula
 | Function | Definition | Example | Output |
 |---|---|---|---|
 | `UPPER()` | Converts text to uppercase | `SELECT UPPER(name) AS Capital FROM students;` | rida → RIDA |
-| `LOWER()` | Converts text to lowercase | `SELECT LOWER(name) AS small FROM department;` | RIDA → rida |
-| `CONCAT()` | Joins two or more strings | `SELECT CONCAT(name, '@', location) AS special_word FROM department;` | rida@karachi |
-| `SUBSTRING()` | Extracts part of a string | `SELECT SUBSTRING(location, 1, 4) FROM department;` | New (from New York) |
-| `LENGTH()` | Returns the length of a string in bytes | `SELECT LENGTH(dept_name) FROM department;` | HR → 2 |
-| `TRIM()` | Removes spaces from both ends | `SELECT TRIM(location) FROM department;` | Removes extra spaces |
+| `LOWER()` | Converts text to lowercase | `SELECT LOWER(name) AS small FROM students;` | RIDA → rida |
+| `CONCAT()` | Joins two or more strings | `SELECT CONCAT(name, '@', location) AS special_word FROM students;` | rida@karachi |
+| `SUBSTRING()` | Extracts part of a string | `SELECT SUBSTRING(location, 1, 4) FROM students;` | New (from New York) |
+| `LENGTH()` | Returns the length of a string in bytes | `SELECT LENGTH(dept_name) FROM students;` | HR → 2 |
+| `TRIM()` | Removes spaces from both ends | `SELECT TRIM(location) FROM students;` | Removes extra spaces |
 
 ## A. UPPER()
 
