@@ -1181,14 +1181,14 @@ FROM department;
 
 ---
 
-# 7. More String Function Examples
+# More String Function Examples
 
 ### 1. Convert Location Into Uppercase
 
 ```sql
 SELECT *,
 UPPER(location) AS locationUPPER
-FROM department;
+FROM students;
 ```
 
 ### 2. Convert Location Into Lowercase
@@ -1196,48 +1196,48 @@ FROM department;
 ```sql
 SELECT *,
 LOWER(location) AS locationLOWER
-FROM department;
+FROM students;
 ```
 
 ### 3. Combine Department Name and Location
 
 ```sql
-SELECT CONCAT(dept_name, '-', location) AS name_location
-FROM department;
+SELECT CONCAT(name, '-', location) AS name_location
+FROM students;
 ```
 
 ### 4. Extract First 4 Characters of Uppercase Location
 
 ```sql
 SELECT SUBSTRING(UPPER(location), 1, 4) AS Short_Name
-FROM department;
+FROM students;
 ```
 
 ### 5. Find Department Name Length
 
 ```sql
-SELECT dept_name, LENGTH(dept_name) AS Len
-FROM department;
+SELECT name, LENGTH(name) AS Length_name
+FROM students;
 ```
 
 ### 6. Update Department Names by Adding Spaces
 
 ```sql
-UPDATE department
-SET dept_name = CONCAT(' ', dept_name, ' ')
+UPDATE students
+SET name = CONCAT(' ', dept_name, ' ')
 WHERE dept_id IN (1, 2, 3, 4);
 ```
 
-**Meaning:** Adds a space before and after the department name for the selected departments.
+**Meaning:** Adds a space before and after the students name for the selected records.
 
 ### 7. Remove Extra Spaces From Department Names
 
 ```sql
-SELECT TRIM(dept_name) AS dept_name_Remove
-FROM department;
+SELECT TRIM(name) AS space_Remove
+FROM students;
 ```
 
-**Meaning:** Displays department names after removing spaces from both ends.
+**Meaning:** Displays records names after removing spaces from both ends.
 
 ---
 
@@ -1256,5 +1256,3 @@ FROM department;
 | `SUBSTRING()` | Extracts part of a string |
 | `LENGTH()` | Returns string length in bytes |
 | `TRIM()` | Removes spaces from both ends |
-
-**Note:** These examples use MySQL syntax. `LENGTH()` returns bytes; `CHAR_LENGTH()` returns the number of characters.
