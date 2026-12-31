@@ -648,6 +648,28 @@ course VARCHAR(50) DEFAULT 'BSCS'
 - Insert a single record of a student with your own details.
 - Insert multiple records of 3 students in a single query.
 
+## Answer
+```sql
+-- 1. Insert using selected column names.
+-- ID is AUTO_INCREMENT and course gets its DEFAULT value automatically.
+INSERT INTO students(name, email, age)
+VALUES ('RIDA', 'rida@gmail.com', 21);
+
+
+-- 2. Insert using DEFAULT keyword explicitly.
+-- ID is AUTO_INCREMENT and DEFAULT inserts the predefined course value.
+INSERT INTO students(name, email, age, course)
+VALUES ('SAHOON', 'sahoon@gmail.com', 21, DEFAULT);
+
+
+-- 3. Insert without specifying column names.
+-- We must provide values for all columns in the correct order.
+-- NULL generates the AUTO_INCREMENT ID.
+-- DEFAULT inserts the predefined course value.
+INSERT INTO students
+VALUES (NULL, 'ATRUBA', 'atruba@gmail.com', 22, DEFAULT);
+```
+
 ### 4. Update Records
 - Update the email of one student.
 - Change the age of the student whose `student_id = 2` to `25`.
