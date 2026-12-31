@@ -1021,12 +1021,12 @@ SELECT * FROM students
 WHERE name LIKE 'N%';
 ```
 
-### 2. Display Departments in New York With Budget Greater Than 200000.
+### 2. Display Records in Karachi With Age Greater Than 18.
 
 ```sql
-SELECT * FROM department
-WHERE location = 'New York'
-AND budget > 200000;
+SELECT * FROM students
+WHERE location = 'karachi'
+AND age > 18;
 ```
 
 **Meaning:** Displays departments located in New York whose budget is greater than 200000.
