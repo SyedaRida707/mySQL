@@ -1014,14 +1014,12 @@ LIMIT 4;
 
 # Let's Practice
 
-### 1. Display Departments Whose Names Start With 'N'.
+### 1. Display Records Whose Names Start With 'N'.
 
 ```sql
-SELECT * FROM department
-WHERE dept_name LIKE 'N%';
+SELECT * FROM students
+WHERE name LIKE 'N%';
 ```
-
-**Meaning:** Displays departments whose names start with N.
 
 ### 2. Display Departments in New York With Budget Greater Than 200000.
 
