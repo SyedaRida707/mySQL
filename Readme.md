@@ -1029,16 +1029,12 @@ WHERE location = 'karachi'
 AND age > 18;
 ```
 
-**Meaning:** Displays departments located in New York whose budget is greater than 200000.
-
-### 3. Display Departments Located in New York, Dallas, or Chicago Using IN.
+### 3. Display Records Located in lahore, karachi Using IN.
 
 ```sql
-SELECT * FROM department
-WHERE location IN ('New York', 'Dallas', 'Chicago');
+SELECT * FROM students
+WHERE location IN ('lahore', 'karachi);
 ```
-
-**Meaning:** Displays departments located in any of these three cities.
 
 ### 4. Display Top 3 Departments With the Highest Budget.
 
