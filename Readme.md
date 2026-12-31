@@ -703,3 +703,21 @@ WHERE student_id = 2;
 DELETE FROM students
 WHERE student_id = 1;
 ```
+
+# SELECT Query in MySQL
+
+## What is SELECT Query?
+
+- SELECT is used to retrieve (get and view) data from a table.
+- It can display all columns or specific columns.
+- We can filter, sort, and limit data using different clauses.
+
+---
+
+## 1. Select All Columns
+
+- `*` means all columns.
+
+```sql
+SELECT * FROM students;
+```
