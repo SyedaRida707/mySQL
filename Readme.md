@@ -1327,6 +1327,9 @@ Output: `22`
 **2. ROUND()**
 
 ```sql
+ALTER TABLE students
+ADD per float;
+
 update students
 set per = 123.57
 where student_id = 4;
