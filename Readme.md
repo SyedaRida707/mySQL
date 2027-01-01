@@ -1497,3 +1497,162 @@ FROM students GROUP BY location;
 | `MIN()` | Finds minimum value |
 | `GROUP BY` | Groups rows with the same values |
 
+# HAVING Clause in SQL
+
+`HAVING` is used for conditions. It filters grouped records created by `GROUP BY` based on a condition.
+
+- HAVING filters grouped records.
+- It is used with `GROUP BY` to apply conditions.
+- HAVING is generally used with aggregate functions.
+
+## 1. Locations With More Than 2 Departments
+
+```sql
+SELECT location, COUNT(*) AS DeptCount
+FROM department
+GROUP BY location
+HAVING COUNT(*) > 2;
+```
+
+**Meaning:** Displays locations that have more than 2 departments.
+
+## 2. Locations Where Minimum Budget Is Greater Than 150000
+
+```sql
+SELECT location, MIN(budget) AS MinValue
+FROM department
+GROUP BY location
+HAVING MinValue > 150000;
+```
+
+**Meaning:** Displays locations where the minimum department budget is greater than 150000.
+
+---
+
+# Let's Practice
+
+## 1. Display the First 4 Letters of Each Department Name Along With the Full Name.
+
+### Example Output
+
+| dept_name | ShortName |
+|---|---|
+| HR | HR |
+| IT | IT |
+| Sales | Sale |
+| Marketing | Mark |
+| Finance | Fina |
+| Operations | Oper |
+| R&D | R&D |
+
+### SQL Query
+
+```sql
+SELECT SUBSTRING(dept_name, 1, 4) AS deptShortName
+FROM department;
+```
+
+**Meaning:** Extracts the first 4 characters of each department name.
+
+---
+
+## 2. Find the Remainder When Each Department Budget Is Divided by 100,000 Using a Numeric Function.
+
+### Example Output
+
+| dept_name | Budget | Remainder |
+|---|---:|---:|
+| HR | 200,000 | 0 |
+| IT | 500,000 | 0 |
+| Sales | 300,000 | 0 |
+| Marketing | 250,000 | 50,000 |
+| Finance | 400,000 | 0 |
+
+### SQL Query
+
+```sql
+SELECT
+    dept_name,
+    budget,
+    MOD(budget, 100000) AS Remainder
+FROM department;
+```
+
+**Meaning:** Finds the remainder when each department's budget is divided by 100,000.
+
+---
+
+## 3. Find the Highest Budget Department in Each Location.
+
+### Example Output
+
+| Location | MaxBudget |
+|---|---:|
+| New York | 600,000 |
+| Chicago | 500,000 |
+| Dallas | 350,000 |
+| Boston | 210,000 |
+| San Francisco | 320,000 |
+
+### SQL Query
+
+```sql
+SELECT
+    location,
+    MAX(budget) AS MaxData
+FROM department
+GROUP BY location;
+```
+
+**Meaning:** Finds the highest department budget in each location.
+
+---
+
+## 4. Find the Lowest Budget Department in Each Location.
+
+### Example Output
+
+| Location | MinBudget |
+|---|---:|
+| New York | 200,000 |
+| Chicago | 180,000 |
+| Dallas | 150,000 |
+| Boston | 200,000 |
+| San Francisco | 100,000 |
+
+### SQL Query
+
+```sql
+SELECT
+    location,
+    MIN(budget) AS MinData
+FROM department
+GROUP BY location;
+```
+
+**Meaning:** Finds the lowest department budget in each location.
+
+---
+
+## 5. Display Locations Where the Maximum Department Budget Is Less Than 500,000.
+
+### Example Output
+
+| Location | MaxBudget |
+|---|---:|
+| Dallas | 350,000 |
+| Boston | 210,000 |
+| San Francisco | 320,000 |
+
+### SQL Query
+
+```sql
+SELECT
+    location,
+    MAX(budget) AS MaxData
+FROM department
+GROUP BY location
+HAVING MaxData < 500000;
+```
+
+**Meaning:** Displays locations where the highest department budget is less than 500,000.
