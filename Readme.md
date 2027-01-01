@@ -1525,7 +1525,7 @@ GROUP BY location
 HAVING MinAge > 18;
 ```
 
-**Meaning:** Displays locations where the minimum department budget is greater than 150000.
+**Meaning:** Displays locations where the minimum records age is greater than 18.
 
 ---
 
