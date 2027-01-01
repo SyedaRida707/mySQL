@@ -1305,7 +1305,7 @@ DROP CHECK constraint_name;
 
 ```sql
 ALTER TABLE students
-DROP CHECK age;
+DROP CHECK students_chk_1;
 ```
 DROP CHECK removes the CHECK constraint.
 
