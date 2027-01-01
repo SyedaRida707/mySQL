@@ -1457,31 +1457,27 @@ SELECT location,
 FROM students GROUP BY location;
 ```
 
-**Meaning:** Groups departments by location and calculates the total budget of each location.
+**Meaning:** Groups records by location and calculates the total age of each location.
 
-### Example 2: Count Departments by Location
-
-```sql
-SELECT
-    location,
-    COUNT(*) AS Count
-FROM department
-GROUP BY location;
-```
-
-**Meaning:** Counts the number of departments in each location.
-
-### Example 3: Minimum Budget by Location
+### Example 2: Count records by course
 
 ```sql
-SELECT
-    location,
-    MIN(budget) AS MinData
-FROM department
-GROUP BY location;
+SELECT course, 
+COUNT(*) AS students_count 
+FROM students GROUP BY course;
 ```
 
-**Meaning:** Finds the minimum budget for each location.
+**Meaning:** Counts the number of records in each course.
+
+### Example 3: Minimum age by Location
+
+```sql
+SELECT location,
+    MIN(age) AS MinData
+FROM students GROUP BY location;
+```
+
+**Meaning:** Finds the minimum age for each location.
 
 ---
 
