@@ -1272,21 +1272,24 @@ Numeric functions are used to perform different calculations on numbers.
 | `MOD(x,y)` | Returns remainder of division x / y | `SELECT MOD(17,5);` | 2 |
 
 ### Numeric Function Examples
+
+### UPDATE 
+
+- we can update query because we use contraint in age so we delete it for the abs() example.
+
 ```sql
 SHOW CREATE TABLE students;
 ```
 Displays the complete table structure.
+
 Example:
 
 CONSTRAINT `students_chk_1` CHECK (`age` >= 0)
 
 students_chk_1 → Constraint name.
 
-age → Column name.
-
-age >= 0 → Condition.
-
 How to Remove a CHECK Constraint?
+
 ```sql
 ALTER TABLE students
 DROP CHECK students_chk_1;
@@ -1294,6 +1297,11 @@ DROP CHECK students_chk_1;
 DROP CHECK removes the CHECK constraint.
 
 Replace students_chk_1 with the actual constraint name.
+
+```sql
+UPDATE department
+SET budget = budget - 200000
+WHERE
 
 **1. ABS()**
 
@@ -1335,19 +1343,8 @@ SELECT MOD(17, 5);
 
 Output: `2`
 
-### UPDATE and ABS() Examples
-
-```sql
-UPDATE department
-SET budget = budget - 200000
-WHERE dept_id IN (1, 2, 3, 4);
+ dept_id IN (1, 2, 3, 4);
 ```
-
-```sql
-SELECT ABS(budget) AS budgetAgain
-FROM department;
-```
-
 ---
 
 # SQL Aggregate Functions
