@@ -1256,3 +1256,218 @@ FROM students;
 | `SUBSTRING()` | Extracts part of a string |
 | `LENGTH()` | Returns string length in bytes |
 | `TRIM()` | Removes spaces from both ends |
+
+# SQL Numeric Functions
+
+Numeric functions let us perform calculations on numbers.
+
+## 1. Numeric Functions
+
+| Function | Definition | Example | Output |
+|---|---|---|---|
+| `ABS()` | Returns absolute value | `SELECT ABS(-25);` | 25 |
+| `ROUND(x,y)` | Rounds number x to y decimal places | `SELECT ROUND(123.456,2);` | 123.46 |
+| `FLOOR()` | Rounds down to nearest integer | `SELECT FLOOR(10.9);` | 10 |
+| `CEIL()` / `CEILING()` | Rounds up to nearest integer | `SELECT CEIL(10.1);` | 11 |
+| `MOD(x,y)` | Returns remainder of division x / y | `SELECT MOD(17,5);` | 2 |
+
+### Numeric Function Examples
+
+**1. ABS()**
+
+```sql
+SELECT ABS(-25);
+```
+
+Output: `25`
+
+**2. ROUND()**
+
+```sql
+SELECT ROUND(123.456, 2);
+```
+
+Output: `123.46`
+
+**3. FLOOR()**
+
+```sql
+SELECT FLOOR(10.9);
+```
+
+Output: `10`
+
+**4. CEIL()**
+
+```sql
+SELECT CEIL(10.1);
+```
+
+Output: `11`
+
+**5. MOD()**
+
+```sql
+SELECT MOD(17, 5);
+```
+
+Output: `2`
+
+### UPDATE and ABS() Examples
+
+```sql
+UPDATE department
+SET budget = budget - 200000
+WHERE dept_id IN (1, 2, 3, 4);
+```
+
+```sql
+SELECT ABS(budget) AS budgetAgain
+FROM department;
+```
+
+---
+
+# SQL Aggregate Functions
+
+Aggregate functions perform calculations on multiple rows and return a single value.
+
+## 2. Aggregate Functions
+
+| Function | Definition | Example | Output (Department Table) |
+|---|---|---|---|
+| `COUNT()` | Counts number of records | `SELECT COUNT(*) FROM department;` | 15 |
+| `SUM()` | Calculates total of values | `SELECT SUM(budget) FROM department;` | 4,420,000 |
+| `AVG()` | Finds average value | `SELECT AVG(budget) FROM department;` | 294,666.67 |
+| `MAX()` | Finds maximum value | `SELECT MAX(budget) FROM department;` | 600,000 (R&D) |
+| `MIN()` | Finds minimum value | `SELECT MIN(budget) FROM department;` | 150,000 (Support) |
+
+### Aggregate Function Examples
+
+**1. COUNT()**
+
+Counts the total number of records.
+
+```sql
+SELECT COUNT(*) AS Counts
+FROM department;
+```
+
+**2. SUM()**
+
+Calculates the total budget.
+
+```sql
+SELECT SUM(budget) AS Total
+FROM department;
+```
+
+**3. AVG()**
+
+Calculates the average budget.
+
+```sql
+SELECT AVG(budget) AS AvgValue
+FROM department;
+```
+
+**4. MAX()**
+
+Finds the highest budget.
+
+```sql
+SELECT MAX(budget) AS MaxValue
+FROM department;
+```
+
+**5. MIN()**
+
+Finds the lowest budget.
+
+```sql
+SELECT MIN(budget) AS MinValue
+FROM department;
+```
+
+### Using COUNT(), SUM() and AVG() Together
+
+```sql
+SELECT
+    COUNT(*) AS Counts,
+    SUM(budget) AS Total,
+    SUM(budget) / COUNT(*) AS AvgValue
+FROM department;
+```
+
+### Using All Aggregate Functions Together
+
+```sql
+SELECT
+    COUNT(*) AS Counts,
+    SUM(budget) AS Total,
+    AVG(budget) AS AvgValue,
+    MAX(budget) AS MaxValue,
+    MIN(budget) AS MinValue
+FROM department;
+```
+
+---
+
+# 3. GROUP BY
+
+`GROUP BY` is used to group rows that have the same values so we can perform aggregate calculations on each group.
+
+### Example 1: Total Budget by Location
+
+```sql
+SELECT
+    location,
+    SUM(budget) AS TotalBudget
+FROM department
+GROUP BY location;
+```
+
+**Meaning:** Groups departments by location and calculates the total budget of each location.
+
+### Example 2: Count Departments by Location
+
+```sql
+SELECT
+    location,
+    COUNT(*) AS Count
+FROM department
+GROUP BY location;
+```
+
+**Meaning:** Counts the number of departments in each location.
+
+### Example 3: Minimum Budget by Location
+
+```sql
+SELECT
+    location,
+    MIN(budget) AS MinData
+FROM department
+GROUP BY location;
+```
+
+**Meaning:** Finds the minimum budget for each location.
+
+---
+
+# 4. Important Points to Remember
+
+| Function / Keyword | Purpose |
+|---|---|
+| `ABS()` | Returns absolute value |
+| `ROUND()` | Rounds a number |
+| `FLOOR()` | Rounds down |
+| `CEIL()` | Rounds up |
+| `MOD()` | Returns remainder |
+| `COUNT()` | Counts records |
+| `SUM()` | Calculates total |
+| `AVG()` | Calculates average |
+| `MAX()` | Finds maximum value |
+| `MIN()` | Finds minimum value |
+| `GROUP BY` | Groups rows with the same values |
+
