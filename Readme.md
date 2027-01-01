@@ -1572,30 +1572,24 @@ FROM students;
 ```
 ---
 
-## 3. Find the Highest Budget Department in Each Location.
+## 3. Find the Highest age records in Each Location.
 
 ### Example Output
 
-| Location | MaxBudget |
+| Location | Age |
 |---|---:|
-| New York | 600,000 |
-| Chicago | 500,000 |
-| Dallas | 350,000 |
-| Boston | 210,000 |
-| San Francisco | 320,000 |
+| karachi | 23 |
+| lahore | 13 |
+
 
 ### SQL Query
 
 ```sql
-SELECT
-    location,
-    MAX(budget) AS MaxData
-FROM department
+SELECT location,
+       MAX(age) AS Age
+FROM students 
 GROUP BY location;
 ```
-
-**Meaning:** Finds the highest department budget in each location.
-
 ---
 
 ## 4. Find the Lowest Budget Department in Each Location.
