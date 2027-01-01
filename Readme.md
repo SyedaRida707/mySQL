@@ -1259,7 +1259,7 @@ FROM students;
 
 # SQL Numeric Functions
 
-Numeric functions let us perform calculations on numbers.
+Numeric functions are used to perform different calculations on numbers.
 
 ## 1. Numeric Functions
 
@@ -1272,6 +1272,28 @@ Numeric functions let us perform calculations on numbers.
 | `MOD(x,y)` | Returns remainder of division x / y | `SELECT MOD(17,5);` | 2 |
 
 ### Numeric Function Examples
+```sql
+SHOW CREATE TABLE students;
+```
+Displays the complete table structure.
+Example:
+
+CONSTRAINT `students_chk_1` CHECK (`age` >= 0)
+
+students_chk_1 → Constraint name.
+
+age → Column name.
+
+age >= 0 → Condition.
+
+How to Remove a CHECK Constraint?
+```sql
+ALTER TABLE students
+DROP CHECK students_chk_1;
+```
+DROP CHECK removes the CHECK constraint.
+
+Replace students_chk_1 with the actual constraint name.
 
 **1. ABS()**
 
