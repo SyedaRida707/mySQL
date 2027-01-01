@@ -1295,7 +1295,7 @@ constraint name is different mine is 👇
 
 students_chk_1 → Constraint name.
 
-How to Remove a CHECK Constraint?
+How to Remove a Constraint?
 
 syntax
 ```sql
@@ -1319,7 +1319,7 @@ WHERE student_id IN (1, 2, 3, 4);
 **1. ABS()**
 
 ```sql
-SELECT ABS(-25);
+SELECT ABS(age) AS AGE FROM students;
 ```
 
 Output: `25`
@@ -1327,31 +1327,35 @@ Output: `25`
 **2. ROUND()**
 
 ```sql
-SELECT ROUND(123.456, 2);
+update students
+set per = 123.57
+where student_id = 4;
+
+SELECT ROUND(per,1) AS round_num FROM students where student_id = 4;
 ```
 
-Output: `123.46`
+Output: `123.6`
 
 **3. FLOOR()**
 
 ```sql
-SELECT FLOOR(10.9);
+SELECT FLOOR(PER) AS NEAREST_NUM FROM students WHERE student_id = 4;
 ```
 
-Output: `10`
+Output: `123`
 
 **4. CEIL()**
 
 ```sql
-SELECT CEIL(10.1);
+SELECT CEIL(per) AS UP_NUM FROM students WHERE student_id = 4;
 ```
 
-Output: `11`
+Output: `124`
 
 **5. MOD()**
 
 ```sql
-SELECT MOD(17, 5);
+SELECT MOD(17, 5) AS remainder;
 ```
 
 Output: `2`
