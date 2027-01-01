@@ -1505,24 +1505,24 @@ FROM students GROUP BY location;
 - It is used with `GROUP BY` to apply conditions.
 - HAVING is generally used with aggregate functions.
 
-## 1. Locations With More Than 2 Departments
+## 1. Locations With More Than 2 RECORDS
 
 ```sql
-SELECT location, COUNT(*) AS DeptCount
-FROM department
+SELECT location, COUNT(*) AS Record_Count
+FROM students
 GROUP BY location
 HAVING COUNT(*) > 2;
 ```
 
-**Meaning:** Displays locations that have more than 2 departments.
+**Meaning:** Displays locations that have more than 2 records.
 
-## 2. Locations Where Minimum Budget Is Greater Than 150000
+## 2. Locations Where Minimum age Is Greater Than 18
 
 ```sql
-SELECT location, MIN(budget) AS MinValue
-FROM department
+SELECT location, MIN(age) AS MinAge
+FROM students
 GROUP BY location
-HAVING MinValue > 150000;
+HAVING MinAge > 18;
 ```
 
 **Meaning:** Displays locations where the minimum department budget is greater than 150000.
