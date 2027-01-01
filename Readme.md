@@ -1375,8 +1375,8 @@ Aggregate functions perform calculations on multiple rows and return a single va
 |---|---|---|---|
 | `COUNT()` | Counts number of records | `SELECT COUNT(*) AS RECORDS FROM students;` | 15 |
 | `SUM()` | Calculates total of values | `SELECT SUM(age) AS SUM_age FROM students;` | 123 |
-| `AVG()` | Finds average value | `SELECT AVG(age) AS avg_age FROM students;` | 294,666.67 |
-| `MAX()` | Finds maximum value | `SELECT MAX(budget) FROM students;` | 600,000 (R&D) |
+| `AVG()` | Finds average value | `SELECT AVG(age) AS avg_age FROM students;` | 22.5000 |
+| `MAX()` | Finds maximum value | `SELECT MAX(budget) FROM students;` | 25 |
 | `MIN()` | Finds minimum value | `SELECT MIN(budget) FROM students;` | 150,000 (Support) |
 
 ### Aggregate Function Examples
@@ -1410,8 +1410,7 @@ SELECT AVG(age) AS avg_age FROM students;
 Finds the highest budget.
 
 ```sql
-SELECT MAX(budget) AS MaxValue
-FROM department;
+SELECT MAX(age) AS MAX_age FROM students;
 ```
 
 **5. MIN()**
@@ -1419,8 +1418,7 @@ FROM department;
 Finds the lowest budget.
 
 ```sql
-SELECT MIN(budget) AS MinValue
-FROM department;
+SELECT MIN(age) AS MIN_age FROM students;
 ```
 
 ### Using COUNT(), SUM() and AVG() Together
