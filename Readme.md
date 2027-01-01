@@ -1291,13 +1291,21 @@ Example:
 
 CONSTRAINT `students_chk_1` CHECK (`age` >= 0)
 
+constraint name is different mine is 👇
+
 students_chk_1 → Constraint name.
 
 How to Remove a CHECK Constraint?
 
+syntax
 ```sql
 ALTER TABLE students
-DROP CHECK students_chk_1;
+DROP CHECK constraint_name;
+```
+
+```sql
+ALTER TABLE students
+DROP CHECK age;
 ```
 DROP CHECK removes the CHECK constraint.
 
