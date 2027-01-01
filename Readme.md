@@ -1611,25 +1611,22 @@ GROUP BY location;
 ```
 ---
 
-## 5. Display Locations Where the Maximum Department Budget Is Less Than 500,000.
+## 5. Display Locations Where the Maximum Records age Is Less Than 20.
 
 ### Example Output
 
-| Location | MaxBudget |
+| Location | Maxage |
 |---|---:|
-| Dallas | 350,000 |
-| Boston | 210,000 |
-| San Francisco | 320,000 |
+| karachi | 19 |
+| lahore | 18 |
+
 
 ### SQL Query
 
 ```sql
-SELECT
-    location,
-    MAX(budget) AS MaxData
-FROM department
+SELECT location,
+       MAX(age) AS Maxage
+FROM students 
 GROUP BY location
-HAVING MaxData < 500000;
+HAVING Maxage < 25;
 ```
-
-**Meaning:** Displays locations where the highest department budget is less than 500,000.
