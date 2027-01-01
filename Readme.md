@@ -1436,11 +1436,11 @@ FROM students;
 ```sql
 SELECT
     COUNT(*) AS Counts,
-    SUM(budget) AS Total,
-    AVG(budget) AS AvgValue,
-    MAX(budget) AS MaxValue,
-    MIN(budget) AS MinValue
-FROM department;
+    SUM(age) AS Total,
+    AVG(age) AS AvgValue,
+    MAX(age) AS MaxValue,
+    MIN(age) AS MinValue
+FROM students;
 ```
 
 ---
