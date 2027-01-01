@@ -1592,30 +1592,23 @@ GROUP BY location;
 ```
 ---
 
-## 4. Find the Lowest Budget Department in Each Location.
+## 4. Find the Lowest age records in Each Location.
 
 ### Example Output
 
-| Location | MinBudget |
+| Location | minage |
 |---|---:|
-| New York | 200,000 |
-| Chicago | 180,000 |
-| Dallas | 150,000 |
-| Boston | 200,000 |
-| San Francisco | 100,000 |
+| karachi | 20 |
+| lahore | 18 |
 
 ### SQL Query
 
 ```sql
-SELECT
-    location,
-    MIN(budget) AS MinData
-FROM department
+SELECT location,
+       MIN(age) AS minAge
+FROM students 
 GROUP BY location;
 ```
-
-**Meaning:** Finds the lowest department budget in each location.
-
 ---
 
 ## 5. Display Locations Where the Maximum Department Budget Is Less Than 500,000.
