@@ -1531,11 +1531,11 @@ HAVING MinAge > 18;
 
 # Let's Practice
 
-## 1. Display the First 4 Letters of Each Department Name Along With the Full Name.
+## 1. Display the First 4 Letters of Each Records Name Along With the Full Name.
 
 ### Example Output
 
-| dept_name | ShortName |
+| name | ShortName |
 |---|---|
 | HR | HR |
 | IT | IT |
@@ -1548,15 +1548,12 @@ HAVING MinAge > 18;
 ### SQL Query
 
 ```sql
-SELECT SUBSTRING(dept_name, 1, 4) AS deptShortName
-FROM department;
+SELECT name, SUBSTRING(name,1,4) AS short_name
+FROM students;
 ```
-
-**Meaning:** Extracts the first 4 characters of each department name.
-
 ---
 
-## 2. Find the Remainder When Each Department Budget Is Divided by 100,000 Using a Numeric Function.
+## 2. Find the Remainder When Each Records age Is Divided by 2 Using a Numeric Function.
 
 ### Example Output
 
