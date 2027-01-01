@@ -1174,7 +1174,7 @@ Removes extra spaces from the beginning and ending of a string.
 
 ```sql
 SELECT TRIM(location) AS remove_space
-FROM department;
+FROM students;
 ```
 
 **Meaning:** Removes unnecessary spaces from both sides of the location text.
