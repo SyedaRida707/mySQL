@@ -1449,14 +1449,12 @@ FROM students;
 
 `GROUP BY` is used to group rows that have the same values so we can perform aggregate calculations on each group.
 
-### Example 1: Total Budget by Location
+### Example 1: Total Age by Location
 
 ```sql
-SELECT
-    location,
-    SUM(budget) AS TotalBudget
-FROM department
-GROUP BY location;
+SELECT location, 
+       SUM(age) AS Total_age
+FROM students GROUP BY location;
 ```
 
 **Meaning:** Groups departments by location and calculates the total budget of each location.
