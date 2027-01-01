@@ -289,6 +289,11 @@ ADD COLUMN email VARCHAR(100),
 DROP COLUMN age,
 ```
 
+- also we can add constraint into existing column.
+```sql
+ALTER TABLE students
+ADD CONSTRAINT age CHECK (age >=18);
+```
 ### 2. MODIFY COLUMN
 
 **Purpose:** Changes the data type or size of an existing column.
@@ -1299,9 +1304,9 @@ DROP CHECK removes the CHECK constraint.
 Replace students_chk_1 with the actual constraint name.
 
 ```sql
-UPDATE department
-SET budget = budget - 200000
-WHERE dept_id IN (1, 2, 3, 4);
+UPDATE students
+SET age =  -22
+WHERE student_id IN (1, 2, 3, 4);
 ```
 **1. ABS()**
 
