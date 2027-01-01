@@ -1611,7 +1611,7 @@ GROUP BY location;
 ```
 ---
 
-## 5. Display Locations Where the Maximum Records age Is Less Than 20.
+## 5. Display Locations Where the Maximum Records age Is Less Than 25.
 
 ### Example Output
 
