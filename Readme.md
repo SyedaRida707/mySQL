@@ -1322,7 +1322,7 @@ WHERE student_id IN (1, 2, 3, 4);
 SELECT ABS(age) AS AGE FROM students;
 ```
 
-Output: `25`
+Output: `22`
 
 **2. ROUND()**
 
