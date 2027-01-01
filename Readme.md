@@ -1373,11 +1373,11 @@ Aggregate functions perform calculations on multiple rows and return a single va
 
 | Function | Definition | Example | Output (Department Table) |
 |---|---|---|---|
-| `COUNT()` | Counts number of records | `SELECT COUNT(*) FROM department;` | 15 |
-| `SUM()` | Calculates total of values | `SELECT SUM(budget) FROM department;` | 4,420,000 |
-| `AVG()` | Finds average value | `SELECT AVG(budget) FROM department;` | 294,666.67 |
-| `MAX()` | Finds maximum value | `SELECT MAX(budget) FROM department;` | 600,000 (R&D) |
-| `MIN()` | Finds minimum value | `SELECT MIN(budget) FROM department;` | 150,000 (Support) |
+| `COUNT()` | Counts number of records | `SELECT COUNT(*) FROM students;` | 15 |
+| `SUM()` | Calculates total of values | `SELECT SUM(budget) FROM students;` | 4,420,000 |
+| `AVG()` | Finds average value | `SELECT AVG(budget) FROM students;` | 294,666.67 |
+| `MAX()` | Finds maximum value | `SELECT MAX(budget) FROM students;` | 600,000 (R&D) |
+| `MIN()` | Finds minimum value | `SELECT MIN(budget) FROM students;` | 150,000 (Support) |
 
 ### Aggregate Function Examples
 
