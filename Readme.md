@@ -1301,8 +1301,8 @@ Replace students_chk_1 with the actual constraint name.
 ```sql
 UPDATE department
 SET budget = budget - 200000
-WHERE
-
+WHERE dept_id IN (1, 2, 3, 4);
+```
 **1. ABS()**
 
 ```sql
@@ -1343,8 +1343,6 @@ SELECT MOD(17, 5);
 
 Output: `2`
 
- dept_id IN (1, 2, 3, 4);
-```
 ---
 
 # SQL Aggregate Functions
