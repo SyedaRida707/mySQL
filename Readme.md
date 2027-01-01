@@ -1557,26 +1557,19 @@ FROM students;
 
 ### Example Output
 
-| dept_name | Budget | Remainder |
+| name | age | Remainder |
 |---|---:|---:|
-| HR | 200,000 | 0 |
-| IT | 500,000 | 0 |
-| Sales | 300,000 | 0 |
-| Marketing | 250,000 | 50,000 |
-| Finance | 400,000 | 0 |
+| rida | 25 | 1 |
+| raza | 22 | 0 |
 
 ### SQL Query
 
 ```sql
-SELECT
-    dept_name,
-    budget,
-    MOD(budget, 100000) AS Remainder
-FROM department;
+SELECT name, 
+       age ,
+       MOD(age,2) AS remainder
+FROM students;
 ```
-
-**Meaning:** Finds the remainder when each department's budget is divided by 100,000.
-
 ---
 
 ## 3. Find the Highest Budget Department in Each Location.
