@@ -1681,6 +1681,7 @@ Here:
 - student_id and course_id together form a Composite Primary Key.
 
 - In such cases, all Foreign Keys will also need to include all the columns in the Composite Key.
+
 **Example**
 ```sql
 CREATE TABLE course_details (
@@ -1696,7 +1697,8 @@ Explanation
 - student_id and course_id are both Foreign Keys.
 - Both columns reference the Composite Primary Key of student_courses.
 - We must include both columns because the referenced Primary Key consists of two columns.
-Important Note:
+
+**Important Note:**
 
 If a Composite Primary Key contains two columns, the Foreign Key referencing it must also contain both columns.
 
