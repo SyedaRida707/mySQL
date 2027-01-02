@@ -1716,6 +1716,7 @@ Toh Child Table mein Foreign Key hogi:
 Dono columns reference karna zaroori hai. 😊
 
 - Note that the columns that make up a Composite Key can be of different data types.
+
 **Example**
 ```sql
 CREATE TABLE example (
