@@ -1679,6 +1679,7 @@ CREATE TABLE student_courses (
 Here: 
 
 - student_id and course_id together form a Composite Primary Key.
+  Unique combination not same id or same course id add.
 
 - In such cases, all Foreign Keys will also need to include all the columns in the Composite Key.
 
