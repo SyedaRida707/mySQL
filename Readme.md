@@ -1663,6 +1663,68 @@ A Primary Key uniquely identifies each record in a table.
 - A Composite Primary Key consists of two or more columns used together to uniquely identify a record.
 
 ---
+# Composite Key in SQL
+
+- A Composite Key, or Composite Primary Key, refers to cases where more than one column is used to specify the Primary Key of a table.
+
+**Example**
+```sql
+CREATE TABLE student_courses (
+    student_id INT,
+    course_id INT,
+    student_name VARCHAR(50),
+    PRIMARY KEY (student_id, course_id)
+);
+```
+Here: 
+
+- student_id and course_id together form a Composite Primary Key.
+
+- In such cases, all Foreign Keys will also need to include all the columns in the Composite Key.
+**Example**
+```sql
+CREATE TABLE course_details (
+    detail_id INT PRIMARY KEY,
+    student_id INT,
+    course_id INT,
+    marks INT,
+    FOREIGN KEY (student_id, course_id)
+    REFERENCES student_courses(student_id, course_id)
+);
+```
+Explanation
+- student_id and course_id are both Foreign Keys.
+- Both columns reference the Composite Primary Key of student_courses.
+- We must include both columns because the referenced Primary Key consists of two columns.
+Important Note:
+
+If a Composite Primary Key contains two columns, the Foreign Key referencing it must also contain both columns.
+
+**Bas ek baat yaad rakho:**
+
+Agar Parent Table ki Primary Key hai:
+
+`PRIMARY KEY (student_id, course_id)`
+
+Toh Child Table mein Foreign Key hogi:
+
+`FOREIGN KEY (student_id, course_id)`
+
+Dono columns reference karna zaroori hai. 😊
+
+- Note that the columns that make up a Composite Key can be of different data types.
+**Example**
+```sql
+CREATE TABLE example (
+    student_id INT,
+    course_code VARCHAR(10),
+    PRIMARY KEY (student_id, course_code)
+);
+```
+
+
+
+
 
 ## Composite Primary Key
 
