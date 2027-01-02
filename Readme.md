@@ -1710,6 +1710,10 @@ In a `student_courses` table:
 
 **Reason:** We use a Composite Primary Key to uniquely identify records when one column is not enough.
 
+**Remember**
+- Single Primary Key: Uses one column to uniquely identify a record.
+- Composite Primary Key: Uses two or more columns together to uniquely identify a record.
+
 # Foreign Key
 
 A Foreign Key is a column in one table that refers to the Primary Key of another table to link them together.
