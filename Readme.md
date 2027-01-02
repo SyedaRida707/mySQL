@@ -1638,7 +1638,7 @@ A Primary Key uniquely identifies each record in a table.
 
 1. Must be unique for each row.
 2. Cannot be NULL.
-3. Only one Primary Key constraint is allowed per table (it can be Composite).
+3. Only one Primary Key is allowed per table (it can be Composite).
 
 ### Example: Create Department Table
 
@@ -1659,6 +1659,7 @@ A Primary Key uniquely identifies each record in a table.
 ### Important Points
 
 - A Primary Key cannot contain duplicate or NULL values.
+- Every table should have a Primary Key to identify records.
 - A Composite Primary Key consists of two or more columns used together to uniquely identify a record.
 
 ---
