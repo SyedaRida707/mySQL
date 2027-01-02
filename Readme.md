@@ -1630,3 +1630,290 @@ FROM students
 GROUP BY location
 HAVING Maxage < 25;
 ```
+# Primary Key
+
+A Primary Key uniquely identifies each record in a table.
+
+## Rules of Primary Key
+
+1. Must be unique for each row.
+2. Cannot be NULL.
+3. Only one Primary Key constraint is allowed per table (it can be Composite).
+
+### Example: Create Department Table
+
+    CREATE TABLE department (
+        dept_id INT PRIMARY KEY,
+        dept_name VARCHAR(50),
+        location VARCHAR(50),
+        budget INT
+    );
+
+### Explanation
+
+- `dept_id` → Primary Key.
+- `dept_name` → Department name.
+- `location` → Department location.
+- `budget` → Department budget.
+
+### Important Points
+
+- A Primary Key cannot contain duplicate or NULL values.
+- A Composite Primary Key consists of two or more columns used together to uniquely identify a record.
+
+---
+
+## Composite Primary Key
+
+A Composite Primary Key consists of two or more columns used together to uniquely identify a record in a table.
+
+### Example
+
+Suppose we have a `student_courses` table:
+
+| student_id | course_id | student_name |
+|---|---|---|
+| 1 | 101 | Ali |
+| 1 | 102 | Ali |
+| 2 | 101 | Sara |
+| 2 | 102 | Sara |
+
+### SQL Query
+
+```sql
+CREATE TABLE student_courses (
+    student_id INT,
+    course_id INT,
+    student_name VARCHAR(50),
+    PRIMARY KEY (student_id, course_id)
+);
+```
+
+**Explanation**
+- student_id → Identifies the student.
+- course_id → Identifies the course.
+- PRIMARY KEY (student_id, course_id) → Both columns work together to uniquely identify each record.
+
+## Why Do We Use Composite Primary Key?
+
+A Composite Primary Key is used when a single column cannot uniquely identify a record, so we combine two or more columns to make each record unique.
+
+### Example
+
+In a `student_courses` table:
+
+- One student can enroll in multiple courses.
+- One course can have multiple students.
+- `student_id` alone cannot identify each enrollment.
+- `course_id` alone cannot identify each enrollment.
+- Therefore, we combine `student_id` and `course_id` to uniquely identify each enrollment.
+
+**Reason:** We use a Composite Primary Key to uniquely identify records when one column is not enough.
+
+# Foreign Key
+
+A Foreign Key is a column in one table that refers to the Primary Key of another table to link them together.
+
+### Example: Create Employees Table
+
+    CREATE TABLE employees (
+        emp_id INT PRIMARY KEY,
+        emp_name VARCHAR(50) NOT NULL,
+        salary INT,
+        dept_id INT,
+        FOREIGN KEY (dept_id) REFERENCES department(dept_id)
+    );
+
+### Explanation
+
+- `emp_id` → Primary Key of employees table.
+- `emp_name` → Employee name.
+- `salary` → Employee salary.
+- `dept_id` → Foreign Key referencing the department table.
+
+### Important Points
+
+1. A Foreign Key creates a relationship between two tables.
+2. It references a Primary Key or UNIQUE key of another table.
+3. It helps maintain referential integrity.
+4. A Foreign Key can contain duplicate values.
+5. A Foreign Key can contain NULL values unless NOT NULL is specified.
+
+## Difference Between Primary Key and Foreign Key
+
+| Primary Key | Foreign Key |
+|---|---|
+| Uniquely identifies each record. | Links two tables together. |
+| Cannot contain NULL values. | Can contain NULL values unless restricted. |
+| Must contain unique values. | Can contain duplicate values. |
+| Only one Primary Key constraint per table. | Multiple Foreign Keys can exist in a table. |
+| Identifies records in its own table. | References a key in another or the same table. |
+
+---
+
+# JOIN
+
+JOIN in SQL is used to combine data from two or more tables using a common column.
+
+For example, we can combine the Employees table and Department table using `dept_id`.
+
+## Types of JOIN
+
+1. INNER JOIN
+2. LEFT JOIN
+3. RIGHT JOIN
+
+---
+
+# 1. INNER JOIN
+
+Returns only records with matching keys in both tables.
+
+### Example
+
+    SELECT
+        e.emp_name,
+        e.salary,
+        d.dept_name,
+        d.location
+    FROM employees e
+    INNER JOIN department d
+    ON e.dept_id = d.dept_id;
+
+### Meaning
+
+- `employees e` → Employees table with alias e.
+- `department d` → Department table with alias d.
+- `ON` → Specifies the matching condition.
+- `e.dept_id = d.dept_id` → Matches department IDs in both tables.
+
+**Output:** Only employees whose department ID matches a department record are displayed.
+
+### Another INNER JOIN Example
+
+    SELECT
+        e.emp_id,
+        e.emp_name,
+        e.salary,
+        d.dept_id,
+        d.dept_name,
+        d.location
+    FROM employees e
+    INNER JOIN department d
+    ON e.dept_id = d.dept_id
+    ORDER BY e.emp_id;
+
+---
+
+# 2. LEFT JOIN
+
+Returns all employees, including those without a matching department.
+
+- Returns all records from the left table.
+- Matching records from the right table are also displayed.
+- Non-matching department information appears as NULL.
+
+### Example
+
+    SELECT
+        e.emp_name,
+        e.salary,
+        d.dept_name,
+        d.location
+    FROM employees e
+    LEFT JOIN department d
+    ON e.dept_id = d.dept_id;
+
+### Meaning
+
+Displays all employees, whether they belong to a department or not.
+
+**Remember:** LEFT JOIN returns all records from the left table (`employees`).
+
+---
+
+# 3. RIGHT JOIN
+
+Returns all departments, including those without employees.
+
+- Returns all records from the right table.
+- Matching employee records are also displayed.
+- Non-matching employee information appears as NULL.
+
+### Example
+
+    SELECT
+        e.emp_name,
+        e.salary,
+        d.dept_name,
+        d.location
+    FROM employees e
+    RIGHT JOIN department d
+    ON e.dept_id = d.dept_id;
+
+### Meaning
+
+Displays all departments, whether they have employees or not.
+
+**Remember:** RIGHT JOIN returns all records from the right table (`department`).
+
+---
+
+# Let's Practice
+
+## 1. Find Employees Who Do Not Belong to Any Department
+
+### SQL Query (Using LEFT JOIN)
+
+    SELECT
+        e.emp_name,
+        e.salary
+    FROM employees e
+    LEFT JOIN department d
+    ON e.dept_id = d.dept_id
+    WHERE d.dept_id IS NULL;
+
+### Meaning
+
+Displays employees who do not have a matching department record.
+
+### Another Query
+
+    SELECT
+        e.emp_name,
+        e.salary
+    FROM employees e
+    WHERE e.dept_id IS NULL;
+
+**Meaning:** Displays employees whose department ID is NULL.
+
+**Note:** These two queries are slightly different:
+
+- `WHERE d.dept_id IS NULL` finds employees without a matching department.
+- `WHERE e.dept_id IS NULL` finds employees whose department ID itself is NULL.
+
+---
+
+# Important Points to Remember
+
+| Topic | Purpose |
+|---|---|
+| Primary Key | Uniquely identifies each record. |
+| Foreign Key | Creates a relationship between tables. |
+| JOIN | Combines data from multiple tables. |
+| INNER JOIN | Returns matching records from both tables. |
+| LEFT JOIN | Returns all left table records and matching right table records. |
+| RIGHT JOIN | Returns all right table records and matching left table records. |
+| ON | Specifies the matching condition. |
+| NULL | Represents a missing or unknown value. |
+| ORDER BY | Sorts the query results. |
+
+---
+
+# JOIN Quick Comparison
+
+| JOIN Type | What Does It Return? |
+|---|---|
+| INNER JOIN | Only matching records from both tables. |
+| LEFT JOIN | All left table records + matching right table records. |
+| RIGHT JOIN | All right table records + matching left table records. |
